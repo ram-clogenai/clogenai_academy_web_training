@@ -1,0 +1,22 @@
+{% extends 'week_two/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Courses</h1>
+    <p class="subtitle">Available courses</p>
+</div>
+
+<div class="course-list">
+    {% for course in courses %}
+    <div class="card">
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description|truncatewords:30 }}</p>
+        <p>Duration: {{ course.duration_weeks }} weeks</p>
+        <p>Enrolled Students: {{ course.students.count }}</p>
+    </div>
+    {% empty %}
+    <p>No courses defined.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

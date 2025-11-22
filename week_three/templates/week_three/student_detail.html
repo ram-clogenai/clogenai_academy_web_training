@@ -1,0 +1,23 @@
+{% extends 'week_two/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ student }}</h1>
+    <p class="subtitle">Student details and enrolled courses</p>
+</div>
+
+<div class="student-detail">
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Enrollment Date:</strong> {{ student.enrollment_date }}</p>
+
+    <h3>Enrolled Courses</h3>
+    <ul>
+        {% for course in student.courses.all %}
+            <li><a href="{% url 'week_three:course_list' %}">{{ course.title }}</a> — {{ course.duration_weeks }} weeks</li>
+        {% empty %}
+            <li>No courses enrolled.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Students</h1>
+    <p class="subtitle">List of students and their enrolled courses</p>
+</div>
+
+<div class="student-list">
+    {% for student in students %}
+    <div class="card">
+        <h3><a href="{% url 'week_three:student_detail' student.pk %}">{{ student.first_name }} {{ student.last_name }}</a></h3>
+        <p>Email: {{ student.email }}</p>
+        <p>Enrolled on: {{ student.enrollment_date }}</p>
+        <p>Courses:
+            {% for course in student.courses.all %}
+                <span class="tag">{{ course.title }}</span>
+            {% empty %}
+                <span>No courses</span>
+            {% endfor %}
+        </p>
+    </div>
+    {% empty %}
+    <p>No students found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
