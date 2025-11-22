@@ -1,0 +1,47 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} - {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="blog-post-detail">
+    <article class="post-article">
+        <header class="post-header">
+            <h1>{{ post.title }}</h1>
+            <div class="post-meta">
+                <span class="author">By {{ post.author }}</span>
+                <span class="date">{{ post.date }}</span>
+            </div>
+        </header>
+        
+        <div class="post-image">
+            {% if post.image %}
+                <img src="{% static 'images/' %}{{ post.image }}" alt="{{ post.title }}">
+            {% else %}
+                <img src="{% static 'images/placeholder.jpg' %}" alt="{{ post.title }}">
+            {% endif %}
+        </div>
+        
+        <div class="post-content">
+            {{ post.content|safe }}
+        </div>
+        
+        <footer class="post-footer">
+            <a href="{% url 'week_two:blog_home' %}" class="btn">← Back to Blog</a>
+        </footer>
+    </article>
+    
+    <aside class="post-sidebar">
+        <div class="sidebar-section">
+            <h3>About This Demo</h3>
+            <p>This page demonstrates:</p>
+            <ul>
+                <li>Dynamic URL routing with parameters</li>
+                <li>Template inheritance</li>
+                <li>The <code>|safe</code> filter for HTML content</li>
+                <li>404 error handling (try a non-existent post ID)</li>
+            </ul>
+        </div>
+    </aside>
+</div>
+{% endblock %}

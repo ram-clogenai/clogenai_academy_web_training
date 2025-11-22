@@ -1,0 +1,25 @@
+{% extends 'week_two/base.html' %}
+
+{% block content %}
+<div class="greeting-page">
+    <div class="hero-section">
+        <h1>{{ message }}</h1>
+        <p class="subtitle">This is a demonstration of Django views and templates</p>
+    </div>
+    
+    <div class="demo-section">
+        <h2>Try Personalized Greetings</h2>
+        <p>Visit these URLs to see dynamic routing in action:</p>
+        <ul class="demo-links">
+            <li><a href="{% url 'week_two:hello_username' 'John' %}">Hello John</a></li>
+            <li><a href="{% url 'week_two:hello_username' 'Sarah' %}">Hello Sarah</a></li>
+            <li><a href="{% url 'week_two:hello_username' 'Mike' %}">Hello Mike</a></li>
+        </ul>
+        <div class="info-box">
+            <h3>How it works:</h3>
+            <p>The URL pattern <code>/hello/&lt;username&gt;/</code> captures the username 
+            from the URL and passes it to the view as a parameter.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

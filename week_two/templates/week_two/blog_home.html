@@ -1,0 +1,47 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="blog-home">
+    <div class="page-header">
+        <h1>Django Training Blog</h1>
+        <p class="subtitle">Learn Django through practical examples and tutorials</p>
+    </div>
+    
+    <div class="blog-posts">
+        {% for post in posts %}
+        <article class="blog-card">
+            <div class="blog-image">
+                {% if post.image %}
+                    <img src="{% static 'images/' %}{{ post.image }}" alt="{{ post.title }}">
+                {% else %}
+                    <img src="{% static 'images/placeholder.jpg' %}" alt="{{ post.title }}">
+                {% endif %}
+            </div>
+            <div class="blog-content">
+                <h2><a href="{% url 'week_two:blog_post' post.id %}">{{ post.title }}</a></h2>
+                <div class="blog-meta">
+                    <span class="author">By {{ post.author }}</span>
+                    <span class="date">{{ post.date }}</span>
+                </div>
+                <p class="excerpt">{{ post.excerpt }}</p>
+                <a href="{% url 'week_two:blog_post' post.id %}" class="read-more">Read More →</a>
+            </div>
+        </article>
+        {% empty %}
+        <p class="no-posts">No blog posts available yet.</p>
+        {% endfor %}
+    </div>
+    
+    <div class="info-section">
+        <h3>Template Features Demonstrated:</h3>
+        <ul>
+            <li><strong>Template Inheritance:</strong> This page extends <code>base.html</code></li>
+            <li><strong>Static Files:</strong> Using <code>{% templatetag openblock %} load static {% templatetag closeblock %}</code> for images</li>
+            <li><strong>URL Reversing:</strong> Dynamic links with <code>{% templatetag openblock %} url {% templatetag closeblock %}</code> tag</li>
+            <li><strong>For Loop:</strong> Iterating through blog posts</li>
+            <li><strong>Empty Tag:</strong> Handling cases when no posts exist</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

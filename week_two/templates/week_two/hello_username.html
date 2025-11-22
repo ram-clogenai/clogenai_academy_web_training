@@ -1,0 +1,34 @@
+{% extends 'week_two/base.html' %}
+
+{% block content %}
+<div class="greeting-page personalized">
+    <div class="hero-section">
+        <h1>{{ message }}</h1>
+        <div class="username-display">
+            <span class="label">Username:</span>
+            <span class="value">{{ username }}</span>
+        </div>
+    </div>
+    
+    <div class="demo-section">
+        <h2>About URL Parameters</h2>
+        <p>This page demonstrates how Django captures URL parameters and passes them to views.</p>
+        
+        <div class="code-example">
+            <h3>In urls.py:</h3>
+            <pre><code>path('hello/&lt;str:username&gt;/', views.hello_username, name='hello_username')</code></pre>
+        </div>
+        
+        <div class="code-example">
+            <h3>In views.py:</h3>
+            <pre><code>def hello_username(request, username):
+    context = {'username': username}
+    return render(request, 'hello_username.html', context)</code></pre>
+        </div>
+        
+        <div class="navigation">
+            <a href="{% url 'week_two:hello' %}" class="btn">Back to Hello Page</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

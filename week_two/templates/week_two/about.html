@@ -1,0 +1,54 @@
+{% extends 'week_two/base.html' %}
+
+{% block content %}
+<div class="about-page">
+    <div class="page-header">
+        <h1>About Django Training Academy</h1>
+        <p class="subtitle">Building Django expertise through structured, hands-on learning</p>
+    </div>
+    
+    <section class="about-content">
+        <h2>Our Mission</h2>
+        <p>We provide comprehensive Django training for interns and developers who want to master 
+        web development with Python. Our curriculum focuses on practical, real-world skills that 
+        you can apply immediately.</p>
+        
+        <h2>Week 2 Focus</h2>
+        <p>This week, you're learning the core concepts that power every Django application:</p>
+        <ul class="feature-list">
+            <li>Structuring views and managing data flow</li>
+            <li>Designing maintainable URL patterns</li>
+            <li>Building reusable templates with inheritance</li>
+            <li>Managing static files (CSS, JavaScript, images)</li>
+            <li>Using context processors for global data</li>
+        </ul>
+    </section>
+    
+    <section class="team-section">
+        <h2>Our Training Team</h2>
+        <div class="team-grid">
+            {% for member in team_members %}
+            <div class="team-card">
+                <div class="team-avatar">
+                    {{ member.name|first }}
+                </div>
+                <h3>{{ member.name }}</h3>
+                <p class="role">{{ member.role }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    
+    <section class="tech-stack">
+        <h2>Technologies You'll Master</h2>
+        <div class="tech-list">
+            <span class="tech-badge">Django 5.1+</span>
+            <span class="tech-badge">Python 3.10+</span>
+            <span class="tech-badge">Django Templates</span>
+            <span class="tech-badge">HTML/CSS</span>
+            <span class="tech-badge">SQLite</span>
+            <span class="tech-badge">Git</span>
+        </div>
+    </section>
+</div>
+{% endblock %}

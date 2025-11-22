@@ -1,0 +1,44 @@
+{% extends 'week_two/base.html' %}
+
+{% block content %}
+<div class="poll-results-page">
+    <div class="page-header">
+        <h1>Poll Results Summary</h1>
+        <p class="subtitle">Demonstrating context data and template loops</p>
+    </div>
+    
+    {% for poll in polls %}
+    <div class="poll-card">
+        <h2>{{ poll.question }}</h2>
+        <p class="total-votes">Total Votes: <strong>{{ poll.total_votes }}</strong></p>
+        
+        <div class="results">
+            {% for option in poll.options %}
+            <div class="result-item">
+                <div class="result-header">
+                    <span class="option-name">{{ option.name }}</span>
+                    <span class="vote-count">{{ option.votes }} votes</span>
+                </div>
+                <div class="progress-bar">
+                    {% widthratio option.votes poll.total_votes 100 as percentage %}
+                    <div class="progress-fill" style="width: {{ percentage }}%;">
+                        <span class="percentage">{{ percentage }}%</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+    
+    <div class="info-section">
+        <h3>Key Concepts Demonstrated:</h3>
+        <ul>
+            <li><strong>Context Data:</strong> Poll data passed from view to template</li>
+            <li><strong>Template Loops:</strong> Using <code>{% templatetag openblock %} for {% templatetag closeblock %}</code> to iterate over polls and options</li>
+            <li><strong>Template Filters:</strong> Using <code>{% templatetag openblock %} widthratio {% templatetag closeblock %}</code> for percentage calculations</li>
+            <li><strong>Template Variables:</strong> Accessing nested data like <code>poll.total_votes</code></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

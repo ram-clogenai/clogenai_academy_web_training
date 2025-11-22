@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ page_title }} - {{ site_name }}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1>{{ site_name }}</h1>
+                    <p class="tagline">{{ app_title }}</p>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'week_two:blog_home' %}">Home</a></li>
+                    <li><a href="{% url 'week_two:about' %}">About</a></li>
+                    <li><a href="{% url 'week_two:hello' %}">Hello Demo</a></li>
+                    <li><a href="{% url 'week_two:poll_results' %}">Polls</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="container">
+            {% block content %}
+            <!-- Child templates will override this block -->
+            {% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>{{ site_name }}</h3>
+                    <p>Learn Django the right way - structured, practical, and hands-on.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{% url 'week_two:blog_home' %}">Blog</a></li>
+                        <li><a href="{% url 'week_two:about' %}">About</a></li>
+                        <li><a href="{% url 'week_two:poll_results' %}">Polls</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Training Topics</h4>
+                    <ul>
+                        <li>Views & URL Routing</li>
+                        <li>Template Inheritance</li>
+                        <li>Static Files Management</li>
+                        <li>Context Processors</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {{ site_year }} {{ site_name }}. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
