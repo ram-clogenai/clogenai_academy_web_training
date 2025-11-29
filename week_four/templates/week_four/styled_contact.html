@@ -1,0 +1,152 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'week_four/css/styled.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="styled-page">
+  <div class="styled-hero">
+    <h1>Get in Touch</h1>
+    <p class="hero-subtitle">Frontend Basics Demo: Custom HTML/CSS & JavaScript</p>
+  </div>
+
+  <div class="styled-container">
+    {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+        <div class="styled-alert alert-{{ message.tags }}">
+          <span class="alert-icon">
+            {% if message.tags == 'success' %}✓{% elif message.tags == 'error' %}✗{% else %}ℹ{% endif %}
+          </span>
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="post" id="styled-form" class="styled-form" novalidate>
+      {% csrf_token %}
+
+      <div class="form-grid">
+        <!-- Name field -->
+        <div class="form-group {% if form.name.errors %}has-error{% endif %}">
+          <label for="{{ form.name.id_for_label }}" class="form-label">
+            {{ form.name.label }}
+            <span class="required-mark">*</span>
+          </label>
+          {{ form.name }}
+          {% if form.name.errors %}
+            {% for error in form.name.errors %}
+              <span class="error-text">{{ error }}</span>
+            {% endfor %}
+          {% endif %}
+        </div>
+
+        <!-- Email field -->
+        <div class="form-group {% if form.email.errors %}has-error{% endif %}">
+          <label for="{{ form.email.id_for_label }}" class="form-label">
+            {{ form.email.label }}
+            <span class="required-mark">*</span>
+          </label>
+          {{ form.email }}
+          {% if form.email.errors %}
+            {% for error in form.email.errors %}
+              <span class="error-text">{{ error }}</span>
+            {% endfor %}
+          {% endif %}
+        </div>
+
+        <!-- Phone field -->
+        <div class="form-group {% if form.phone.errors %}has-error{% endif %}">
+          <label for="{{ form.phone.id_for_label }}" class="form-label">
+            {{ form.phone.label }}
+          </label>
+          {{ form.phone }}
+          {% if form.phone.errors %}
+            {% for error in form.phone.errors %}
+              <span class="error-text">{{ error }}</span>
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Message field (full width) -->
+      <div class="form-group {% if form.message.errors %}has-error{% endif %}">
+        <label for="{{ form.message.id_for_label }}" class="form-label">
+          {{ form.message.label }}
+          <span class="required-mark">*</span>
+        </label>
+        {{ form.message }}
+        <div class="char-count">
+          <span id="char-count">0</span> / 500 characters
+        </div>
+        {% if form.message.errors %}
+          {% for error in form.message.errors %}
+            <span class="error-text">{{ error }}</span>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      <!-- Contact method radio buttons -->
+      <div class="form-group {% if form.contact_method.errors %}has-error{% endif %}">
+        <label class="form-label">
+          {{ form.contact_method.label }}
+          <span class="required-mark">*</span>
+        </label>
+        <div class="radio-group">
+          {% for radio in form.contact_method %}
+            <label class="radio-label">
+              {{ radio.tag }}
+              <span class="radio-text">{{ radio.choice_label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        {% if form.contact_method.errors %}
+          {% for error in form.contact_method.errors %}
+            <span class="error-text">{{ error }}</span>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      <!-- Submit button -->
+      <div class="form-actions">
+        <button type="submit" id="submit-button" class="styled-submit-btn">
+          <span class="btn-text">Send Message</span>
+          <span class="btn-loader" style="display: none;">⏳ Sending...</span>
+        </button>
+        <button type="reset" class="styled-reset-btn">Clear Form</button>
+      </div>
+    </form>
+
+    <div class="features-showcase">
+      <h3>Frontend Features Demonstrated</h3>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">🎨</div>
+          <h4>Custom CSS</h4>
+          <p>Responsive grid layout, custom styling, and transitions</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📱</div>
+          <h4>Responsive Design</h4>
+          <p>Mobile-first design with flexbox and media queries</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⚡</div>
+          <h4>JavaScript</h4>
+          <p>Character counter, form validation, and submit handling</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">♿</div>
+          <h4>Accessibility</h4>
+          <p>Semantic HTML, proper labels, and ARIA attributes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'week_four/js/styled.js' %}"></script>
+{% endblock %}

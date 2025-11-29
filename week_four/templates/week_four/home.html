@@ -1,0 +1,147 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'week_four/css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="week-four-home">
+  <div class="hero-section">
+    <h1>Week 4: Django Forms & Frontend Fundamentals</h1>
+    <p class="subtitle">Interactive demos showcasing form handling, validation, and user feedback</p>
+  </div>
+
+  <div class="demo-grid">
+    <!-- Contact Form Demo -->
+    <div class="demo-card">
+      <div class="demo-icon">📝</div>
+      <h3>Contact Form</h3>
+      <p>Full-featured contact form with file uploads, validation, and POST/Redirect/GET pattern.</p>
+      <ul class="features">
+        <li>File upload handling</li>
+        <li>CSRF protection</li>
+        <li>Custom validation</li>
+        <li>Honeypot spam protection</li>
+      </ul>
+      <a href="{% url 'week_four:contact' %}" class="btn btn-primary">Try Contact Form</a>
+      <a href="{% url 'week_four:contact_list' %}" class="btn btn-secondary">View Submissions</a>
+    </div>
+
+    <!-- Feedback Form Demo -->
+    <div class="demo-card">
+      <div class="demo-icon">⭐</div>
+      <h3>Feedback Form</h3>
+      <p>Rating-based feedback form demonstrating ModelForm with choices and validation.</p>
+      <ul class="features">
+        <li>Radio button widgets</li>
+        <li>Rating validation</li>
+        <li>Optional fields</li>
+        <li>Contextual messages</li>
+      </ul>
+      <a href="{% url 'week_four:feedback' %}" class="btn btn-primary">Submit Feedback</a>
+      <a href="{% url 'week_four:feedback_list' %}" class="btn btn-secondary">View Feedback</a>
+    </div>
+
+    <!-- Newsletter Demo -->
+    <div class="demo-card">
+      <div class="demo-icon">📧</div>
+      <h3>Newsletter Subscription</h3>
+      <p>Simple newsletter form demonstrating duplicate checking and boolean validation.</p>
+      <ul class="features">
+        <li>Email uniqueness check</li>
+        <li>Checkbox validation</li>
+        <li>Simple ModelForm</li>
+        <li>Clean user feedback</li>
+      </ul>
+      <a href="{% url 'week_four:newsletter' %}" class="btn btn-primary">Subscribe</a>
+    </div>
+
+    <!-- Styled Contact Demo -->
+    <div class="demo-card">
+      <div class="demo-icon">🎨</div>
+      <h3>Styled Contact Page</h3>
+      <p>Frontend basics demo with custom HTML/CSS styling and JavaScript interactivity.</p>
+      <ul class="features">
+        <li>Responsive design</li>
+        <li>Custom CSS styling</li>
+        <li>JavaScript enhancements</li>
+        <li>Manual field rendering</li>
+      </ul>
+      <a href="{% url 'week_four:styled_contact' %}" class="btn btn-primary">View Styled Form</a>
+    </div>
+
+    <!-- AJAX Demo -->
+    <div class="demo-card">
+      <div class="demo-icon">⚡</div>
+      <h3>AJAX Feedback</h3>
+      <p>Progressive enhancement with AJAX form submission (no page reload).</p>
+      <ul class="features">
+        <li>Asynchronous submission</li>
+        <li>JSON responses</li>
+        <li>Graceful degradation</li>
+        <li>Real-time feedback</li>
+      </ul>
+      <a href="{% url 'week_four:ajax_feedback' %}" class="btn btn-primary">Try AJAX Form</a>
+    </div>
+
+    <!-- Form Rendering Demo -->
+    <div class="demo-card">
+      <div class="demo-icon">🔧</div>
+      <h3>Form Rendering Techniques</h3>
+      <p>Compare different ways to render Django forms in templates.</p>
+      <ul class="features">
+        <li>{{ form.as_p }}</li>
+        <li>{{ form.as_table }}</li>
+        <li>Manual rendering</li>
+        <li>Custom widgets</li>
+      </ul>
+      <a href="{% url 'week_four:form_rendering_demo' %}" class="btn btn-primary">View Demo</a>
+    </div>
+
+    <!-- Messages Demo -->
+    <div class="demo-card">
+      <div class="demo-icon">💬</div>
+      <h3>Messages Framework</h3>
+      <p>Django messages framework demonstrating all message types and styling.</p>
+      <ul class="features">
+        <li>Success messages</li>
+        <li>Error alerts</li>
+        <li>Warnings & info</li>
+        <li>Auto-fade effects</li>
+      </ul>
+      <a href="{% url 'week_four:messages_demo' %}" class="btn btn-primary">View Messages</a>
+    </div>
+  </div>
+
+  <div class="learning-objectives">
+    <h2>What You'll Learn</h2>
+    <div class="objectives-grid">
+      <div class="objective">
+        <h4>📋 Form Building</h4>
+        <p>Create Django Form and ModelForm classes with custom widgets and validation</p>
+      </div>
+      <div class="objective">
+        <h4>✅ Validation</h4>
+        <p>Implement field-level and cross-field validation with helpful error messages</p>
+      </div>
+      <div class="objective">
+        <h4>🔄 POST/Redirect/GET</h4>
+        <p>Apply the PRG pattern to prevent duplicate form submissions</p>
+      </div>
+      <div class="objective">
+        <h4>💬 User Feedback</h4>
+        <p>Use Django messages framework for success, error, and info alerts</p>
+      </div>
+      <div class="objective">
+        <h4>🎨 Frontend Skills</h4>
+        <p>Enhance forms with HTML5, CSS3, and JavaScript for better UX</p>
+      </div>
+      <div class="objective">
+        <h4>🔒 Security</h4>
+        <p>Implement CSRF protection, file upload validation, and honeypot fields</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

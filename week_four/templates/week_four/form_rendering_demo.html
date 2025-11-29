@@ -1,0 +1,217 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'week_four/css/demo.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="rendering-demo-container">
+  <h1>Form Rendering Techniques</h1>
+  <p class="intro-text">Django provides multiple ways to render forms. This page demonstrates each technique.</p>
+
+  <div class="rendering-section">
+    <h2>1. Using form.as_p</h2>
+    <p class="description">Renders form fields wrapped in &lt;p&gt; tags. Quick and easy for prototyping.</p>
+    <div class="code-example">
+      {% verbatim %}
+      <pre><code>{{ form.as_p }}</code></pre>
+      {% endverbatim %}
+    </div>
+    <div class="form-demo">
+      <form method="post">
+        {% csrf_token %}
+        {{ contact_form.as_p }}
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="rendering-section">
+    <h2>2. Using form.as_table</h2>
+    <p class="description">Renders form as table rows. Useful for structured layouts.</p>
+    <div class="code-example">
+    {% verbatim %}
+    <pre><code>&lt;table&gt;
+  {{ form.as_table }}
+  &lt;/table&gt;</code></pre>
+    {% endverbatim %}
+    </div>
+    <div class="form-demo">
+      <form method="post">
+        {% csrf_token %}
+        <table class="form-table">
+          {{ contact_form.as_table }}
+        </table>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="rendering-section">
+    <h2>3. Using form.as_ul</h2>
+    <p class="description">Renders form fields as list items. Good for semantic HTML.</p>
+    <div class="code-example">
+    {% verbatim %}
+    <pre><code>&lt;ul&gt;
+  {{ form.as_ul }}
+  &lt;/ul&gt;</code></pre>
+    {% endverbatim %}
+    </div>
+    <div class="form-demo">
+      <form method="post">
+        {% csrf_token %}
+        <ul class="form-list">
+          {{ contact_form.as_ul }}
+        </ul>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="rendering-section">
+    <h2>4. Manual Field Rendering</h2>
+    <p class="description">Full control over HTML structure and styling. Best for custom designs.</p>
+    <div class="code-example">
+      {% verbatim %}
+      <pre><code>&lt;div class="form-group"&gt;
+  &lt;label for="{{ form.name.id_for_label }}"&gt;{{ form.name.label }}&lt;/label&gt;
+  {{ form.name }}
+  {% if form.name.errors %}
+    {% for error in form.name.errors %}
+      &lt;span class="error"&gt;{{ error }}&lt;/span&gt;
+    {% endfor %}
+  {% endif %}
+&lt;/div&gt;</code></pre>
+      {% endverbatim %}
+    </div>
+    <div class="form-demo">
+      <form method="post" class="custom-form">
+        {% csrf_token %}
+        
+        <div class="form-group">
+          <label for="{{ contact_form.name.id_for_label }}">{{ contact_form.name.label }}</label>
+          {{ contact_form.name }}
+          {% if contact_form.name.errors %}
+            {% for error in contact_form.name.errors %}
+              <span class="error-message">{{ error }}</span>
+            {% endfor %}
+          {% endif %}
+          {% if contact_form.name.help_text %}
+            <small class="help-text">{{ contact_form.name.help_text }}</small>
+          {% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="{{ contact_form.email.id_for_label }}">{{ contact_form.email.label }}</label>
+          {{ contact_form.email }}
+          {% if contact_form.email.errors %}
+            {% for error in contact_form.email.errors %}
+              <span class="error-message">{{ error }}</span>
+            {% endfor %}
+          {% endif %}
+          {% if contact_form.email.help_text %}
+            <small class="help-text">{{ contact_form.email.help_text }}</small>
+          {% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="{{ contact_form.message.id_for_label }}">{{ contact_form.message.label }}</label>
+          {{ contact_form.message }}
+          {% if contact_form.message.errors %}
+            {% for error in contact_form.message.errors %}
+              <span class="error-message">{{ error }}</span>
+            {% endfor %}
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="rendering-section">
+    <h2>5. Iterating Over Fields</h2>
+    <p class="description">Loop through all fields dynamically. Great for generic form rendering.</p>
+    <div class="code-example">
+      {% verbatim %}
+      <pre><code>{% for field in form %}
+  &lt;div class="form-field"&gt;
+    &lt;label&gt;{{ field.label_tag }}&lt;/label&gt;
+    {{ field }}
+    {{ field.errors }}
+  &lt;/div&gt;
+{% endfor %}</code></pre>
+      {% endverbatim %}
+    </div>
+    <div class="form-demo">
+      <form method="post" class="dynamic-form">
+        {% csrf_token %}
+        {% for field in feedback_form %}
+          <div class="form-field">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}
+              <div class="field-errors">{{ field.errors }}</div>
+            {% endif %}
+            {% if field.help_text %}
+              <small class="help-text">{{ field.help_text }}</small>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="comparison-table">
+    <h2>Comparison Table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Pros</th>
+          <th>Cons</th>
+          <th>Best Use Case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>as_p</code></td>
+          <td>Very quick, minimal code</td>
+          <td>Limited styling control</td>
+          <td>Rapid prototyping, admin forms</td>
+        </tr>
+        <tr>
+          <td><code>as_table</code></td>
+          <td>Structured layout, aligned fields</td>
+          <td>Table semantics not ideal for forms</td>
+          <td>Data entry forms, admin interfaces</td>
+        </tr>
+        <tr>
+          <td><code>as_ul</code></td>
+          <td>Semantic HTML, easy to style</td>
+          <td>Still limited control</td>
+          <td>Simple forms with basic styling</td>
+        </tr>
+        <tr>
+          <td>Manual Rendering</td>
+          <td>Complete control, custom HTML</td>
+          <td>More code, maintenance overhead</td>
+          <td>Public-facing forms, custom designs</td>
+        </tr>
+        <tr>
+          <td>Field Iteration</td>
+          <td>DRY, generic templates</td>
+          <td>Less control per field</td>
+          <td>Dynamic forms, form builders</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="form-actions">
+    <a href="{% url 'week_four:home' %}" class="btn btn-secondary">Back to Home</a>
+  </div>
+</div>
+{% endblock %}

@@ -21,4 +21,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('week_two.urls')),
     path('week3/', include('week_three.urls')),
+    path('week4/', include('week_four.urls')),
 ]

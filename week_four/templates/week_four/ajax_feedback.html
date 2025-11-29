@@ -1,0 +1,77 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'week_four/css/ajax.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="ajax-container">
+  <h1>AJAX Feedback Form</h1>
+  <p class="form-description">Progressive enhancement demo - Submit feedback without page reload!</p>
+
+  <div id="ajax-messages"></div>
+
+  <form method="post" id="ajax-form" novalidate>
+    {% csrf_token %}
+
+    <div class="form-row">
+      <label>{{ form.rating.label }} <span class="required">*</span></label>
+      <div class="rating-options">
+        {% for radio in form.rating %}
+          <div class="rating-option">
+            {{ radio.tag }}
+            <label for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="field-error" id="error-rating"></div>
+    </div>
+
+    <div class="form-row">
+      <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+      {{ form.name }}
+      <div class="field-error" id="error-name"></div>
+    </div>
+
+    <div class="form-row">
+      <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+      {{ form.email }}
+      <div class="field-error" id="error-email"></div>
+    </div>
+
+    <div class="form-row">
+      <label for="{{ form.comments.id_for_label }}">{{ form.comments.label }}</label>
+      {{ form.comments }}
+      <div class="field-error" id="error-comments"></div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" id="ajax-submit" class="btn btn-primary">
+        <span class="btn-text">Submit Feedback</span>
+        <span class="btn-spinner" style="display: none;">⏳</span>
+      </button>
+      <button type="reset" class="btn btn-secondary">Reset</button>
+    </div>
+  </form>
+
+  <div class="demo-info">
+    <h3>AJAX Demo Features:</h3>
+    <ul>
+      <li>✓ Asynchronous form submission (no page reload)</li>
+      <li>✓ JSON response from server</li>
+      <li>✓ Real-time error display</li>
+      <li>✓ Loading state during submission</li>
+      <li>✓ Graceful degradation (works without JavaScript)</li>
+      <li>✓ Progressive enhancement pattern</li>
+    </ul>
+  </div>
+
+  <div id="submission-history" style="display: none;">
+    <h3>Recent Submissions</h3>
+    <ul id="history-list"></ul>
+  </div>
+</div>
+
+<script src="{% static 'week_four/js/ajax.js' %}"></script>
+{% endblock %}

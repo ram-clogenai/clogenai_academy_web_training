@@ -1,0 +1,28 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'week_four/css/success.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="success-container">
+  <div class="success-icon">🎉</div>
+  <h1>Welcome to Our Newsletter!</h1>
+  <p>You've been successfully subscribed to our newsletter.</p>
+  <p>You'll receive our latest updates, articles, and exclusive offers directly in your inbox.</p>
+  
+  <div class="success-info">
+    <p><strong>What's Next?</strong></p>
+    <ul>
+      <li>Check your email for a confirmation message</li>
+      <li>Add our email to your contacts to avoid spam filters</li>
+      <li>You can unsubscribe anytime from the newsletter emails</li>
+    </ul>
+  </div>
+  
+  <div class="success-actions">
+    <a href="{% url 'week_four:home' %}" class="btn btn-primary">Back to Home</a>
+  </div>
+</div>
+{% endblock %}

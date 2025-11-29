@@ -1,0 +1,68 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'week_four/css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contact-container">
+  <div class="contact-list-header">
+    <h1>Contact Messages</h1>
+    <p>All submitted contact messages ({{ total_count }} total)</p>
+  </div>
+
+  {% if page_obj %}
+    <div class="contact-list">
+      {% for message in page_obj %}
+        <div class="contact-item {% if not message.is_read %}unread{% endif %}">
+          <div class="contact-header">
+            <h3>{{ message.name }}</h3>
+            <span class="contact-date">{{ message.created_at|date:"M d, Y H:i" }}</span>
+          </div>
+          <div class="contact-meta">
+            <span class="contact-email">✉ {{ message.email }}</span>
+            {% if message.subject %}
+              <span class="contact-subject">📋 {{ message.subject }}</span>
+            {% endif %}
+            {% if message.attachment %}
+              <span class="contact-attachment">📎 Has attachment</span>
+            {% endif %}
+          </div>
+          <div class="contact-message">
+            {{ message.message|linebreaks }}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+      <div class="pagination">
+        {% if page_obj.has_previous %}
+          <a href="?page=1" class="btn btn-secondary">« First</a>
+          <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-secondary">‹ Previous</a>
+        {% endif %}
+
+        <span class="page-info">
+          Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}" class="btn btn-secondary">Next ›</a>
+          <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-secondary">Last »</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="empty-state">
+      <p>No contact messages yet.</p>
+      <a href="{% url 'week_four:contact' %}" class="btn btn-primary">Submit First Message</a>
+    </div>
+  {% endif %}
+
+  <div class="form-actions">
+    <a href="{% url 'week_four:home' %}" class="btn btn-secondary">Back to Home</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,218 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'week_four/css/messages.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="messages-demo-container">
+  <h1>Django Messages Framework Demo</h1>
+  <p class="intro-text">The messages framework provides temporary notifications to users.</p>
+
+  {% if messages %}
+  <div class="message-display">
+    <h3>Current Messages:</h3>
+    {% for message in messages %}
+      <div class="message message-{{ message.tags }}" role="alert">
+        <span class="message-icon">
+          {% if message.tags == 'success' %}✓{% elif message.tags == 'error' or message.tags == 'danger' %}✗{% elif message.tags == 'warning' %}⚠{% elif message.tags == 'info' %}ℹ{% else %}•{% endif %}
+        </span>
+        <span class="message-text">{{ message }}</span>
+        <button class="message-close" onclick="this.parentElement.remove()">×</button>
+      </div>
+    {% endfor %}
+  </div>
+  {% else %}
+    <div class="no-messages">
+      <p>No messages to display. Click a button below to generate a message!</p>
+    </div>
+  {% endif %}
+
+  <div class="message-controls">
+    <h3>Try Different Message Types:</h3>
+    <div class="button-grid">
+      <a href="?action=success" class="message-btn success-btn">
+        <span class="btn-icon">✓</span>
+        Show Success Message
+      </a>
+      
+      <a href="?action=info" class="message-btn info-btn">
+        <span class="btn-icon">ℹ</span>
+        Show Info Message
+      </a>
+      
+      <a href="?action=warning" class="message-btn warning-btn">
+        <span class="btn-icon">⚠</span>
+        Show Warning Message
+      </a>
+      
+      <a href="?action=error" class="message-btn error-btn">
+        <span class="btn-icon">✗</span>
+        Show Error Message
+      </a>
+      
+      <a href="?action=debug" class="message-btn debug-btn">
+        <span class="btn-icon">🐛</span>
+        Show Debug Message
+      </a>
+      
+      <a href="?action=all" class="message-btn all-btn">
+        <span class="btn-icon">🌈</span>
+        Show All Message Types
+      </a>
+    </div>
+  </div>
+
+  <div class="code-examples">
+    <h2>Implementation Examples</h2>
+    
+    <div class="code-section">
+      <h3>1. In Views (Python)</h3>
+      <pre><code class="language-python"># Import the messages framework
+from django.contrib import messages
+
+# In your view function
+def my_view(request):
+    # Success message
+    messages.success(request, 'Your form was submitted successfully!')
+    
+    # Info message
+    messages.info(request, 'Here is some useful information.')
+    
+    # Warning message
+    messages.warning(request, 'Please review this carefully.')
+    
+    # Error message
+    messages.error(request, 'An error occurred. Please try again.')
+    
+    # Debug message (only shown if DEBUG=True)
+    messages.debug(request, 'Debug information for developers.')
+    
+    return redirect('some_view')</code></pre>
+    </div>
+
+    <div class="code-section">
+      <h3>2. In Templates (HTML)</h3>
+      {% verbatim %}
+      <pre><code class="language-django">{% if messages %}
+  &lt;div class="messages"&gt;
+    {% for message in messages %}
+      &lt;div class="alert alert-{{ message.tags }}"&gt;
+        {{ message }}
+      &lt;/div&gt;
+    {% endfor %}
+  &lt;/div&gt;
+{% endif %}</code></pre>
+      {% endverbatim %}
+    </div>
+
+    <div class="code-section">
+      <h3>3. Message Tags & Levels</h3>
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Level</th>
+            <th>Tag</th>
+            <th>Purpose</th>
+            <th>Example Use Case</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>DEBUG</td>
+            <td><code>debug</code></td>
+            <td>Development info</td>
+            <td>Debugging output for developers</td>
+          </tr>
+          <tr>
+            <td>INFO</td>
+            <td><code>info</code></td>
+            <td>Informational</td>
+            <td>"Your session will expire in 5 minutes"</td>
+          </tr>
+          <tr>
+            <td>SUCCESS</td>
+            <td><code>success</code></td>
+            <td>Success feedback</td>
+            <td>"Your profile was updated successfully"</td>
+          </tr>
+          <tr>
+            <td>WARNING</td>
+            <td><code>warning</code></td>
+            <td>Warning messages</td>
+            <td>"Your password will expire soon"</td>
+          </tr>
+          <tr>
+            <td>ERROR</td>
+            <td><code>error</code></td>
+            <td>Error notifications</td>
+            <td>"Failed to process payment"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-section">
+      <h3>4. Settings Configuration</h3>
+      <pre><code class="language-python"># In settings.py
+
+# Messages framework is enabled by default via:
+INSTALLED_APPS = [
+    'django.contrib.messages',
+]
+
+MIDDLEWARE = [
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+]
+
+# Optional: Customize message tags for Bootstrap, etc.
+from django.contrib.messages import constants as messages
+MESSAGE_TAGS = {
+    messages.DEBUG: 'debug',
+    messages.INFO: 'info',
+    messages.SUCCESS: 'success',
+    messages.WARNING: 'warning',
+    messages.ERROR: 'danger',  # Bootstrap uses 'danger' instead of 'error'
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="best-practices">
+    <h2>Best Practices</h2>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <h4>✓ Use Appropriate Levels</h4>
+        <p>Choose the right message level (success, error, etc.) to match the situation</p>
+      </div>
+      <div class="practice-card">
+        <h4>✓ Be Clear and Concise</h4>
+        <p>Write messages that are easy to understand and actionable</p>
+      </div>
+      <div class="practice-card">
+        <h4>✓ Use After Redirects</h4>
+        <p>Messages persist across redirects, perfect for POST/Redirect/GET pattern</p>
+      </div>
+      <div class="practice-card">
+        <h4>✓ Auto-Dismiss</h4>
+        <p>Consider using JavaScript to auto-fade success messages after a few seconds</p>
+      </div>
+      <div class="practice-card">
+        <h4>✓ Accessibility</h4>
+        <p>Use proper ARIA roles and ensure messages are screen-reader friendly</p>
+      </div>
+      <div class="practice-card">
+        <h4>✓ Consistent Styling</h4>
+        <p>Maintain consistent visual design across all message types</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <a href="{% url 'week_four:home' %}" class="btn btn-secondary">Back to Home</a>
+  </div>
+</div>
+
+<script src="{% static 'week_four/js/messages.js' %}"></script>
+{% endblock %}

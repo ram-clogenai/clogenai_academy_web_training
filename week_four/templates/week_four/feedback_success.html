@@ -1,0 +1,20 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'week_four/css/success.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="success-container">
+  <div class="success-icon">✅</div>
+  <h1>Thank You for Your Feedback!</h1>
+  <p>We appreciate you taking the time to share your thoughts with us.</p>
+  <p>Your feedback helps us improve our service and provide a better experience.</p>
+  
+  <div class="success-actions">
+    <a href="{% url 'week_four:feedback_list' %}" class="btn btn-primary">View All Feedback</a>
+    <a href="{% url 'week_four:home' %}" class="btn btn-secondary">Back to Home</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'week_four/css/feedback.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="feedback-list-container">
+  <h1>Customer Feedback</h1>
+  
+  {% if feedbacks %}
+    <div class="feedback-stats">
+      <div class="stat-card">
+        <div class="stat-number">{{ total_count }}</div>
+        <div class="stat-label">Total Responses</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ average_rating }}</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+    </div>
+
+    <ul class="feedback-list">
+      {% for f in feedbacks %}
+        <li class="feedback-item">
+          <div class="feedback-header">
+            <div class="feedback-rating">
+              {% for i in "12345" %}
+                {% if forloop.counter <= f.rating %}
+                  <span class="star filled">⭐</span>
+                {% else %}
+                  <span class="star">☆</span>
+                {% endif %}
+              {% endfor %}
+              <span class="rating-text">({{ f.rating }}/5)</span>
+            </div>
+            <div class="feedback-meta">
+              by {{ f.name|default:'Anonymous' }} 
+              <span class="feedback-date">• {{ f.created_at|date:"M d, Y" }}</span>
+            </div>
+          </div>
+          {% if f.comments %}
+            <div class="feedback-comments">
+              {{ f.comments|linebreaksbr }}
+            </div>
+          {% endif %}
+          {% if f.email %}
+            <div class="feedback-email">
+              <small>Contact: {{ f.email }}</small>
+            </div>
+          {% endif %}
+          {% if f.attachment %}
+            <div class="feedback-attachment">
+              <small>📷 Includes screenshot</small>
+            </div>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">
+      <p>No feedback submissions yet.</p>
+      <a href="{% url 'week_four:feedback' %}" class="btn btn-primary">Be the First to Submit</a>
+    </div>
+  {% endif %}
+
+  <div class="form-actions">
+    <a href="{% url 'week_four:feedback' %}" class="btn btn-primary">Submit Feedback</a>
+    <a href="{% url 'week_four:home' %}" class="btn btn-secondary">Back to Home</a>
+  </div>
+</div>
+{% endblock %}

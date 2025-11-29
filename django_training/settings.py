@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'week_two',
     'week_three',
+    'week_four',
 ]
 
 MIDDLEWARE = [

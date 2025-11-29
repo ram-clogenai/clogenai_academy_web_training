@@ -1,0 +1,10 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block content %}
+  <div class="contact-thanks">
+    <h1>Thank you!</h1>
+    <p>Your message has been received. We'll get back to you shortly.</p>
+    <p><a href="{% url 'week_two:blog_home' %}">Return to home</a></p>
+  </div>
+{% endblock %}

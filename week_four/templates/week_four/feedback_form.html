@@ -1,0 +1,119 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'week_four/css/feedback.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="feedback-container">
+  <h1>Share Your Feedback</h1>
+  <p class="form-description">We value your opinion! Please rate your experience and share your thoughts.</p>
+
+  {% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" id="feedback-form" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-error">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <!-- Rating field with custom styling -->
+    <div class="form-row rating-row {% if form.rating.errors %}error{% endif %}">
+      <label>{{ form.rating.label }} <span class="required">*</span></label>
+      <div class="rating-options">
+        {% for radio in form.rating %}
+          <div class="rating-option">
+            {{ radio.tag }}
+            <label for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+          </div>
+        {% endfor %}
+      </div>
+      {% if form.rating.errors %}
+        <div class="error-message">{{ form.rating.errors.0 }}</div>
+      {% endif %}
+      {% if form.rating.help_text %}
+        <small class="help-text">{{ form.rating.help_text }}</small>
+      {% endif %}
+    </div>
+
+    <!-- Name field -->
+    <div class="form-row {% if form.name.errors %}error{% endif %}">
+      <label for="id_name">{{ form.name.label }}</label>
+      {{ form.name }}
+      {% if form.name.errors %}
+        <div class="error-message">{{ form.name.errors.0 }}</div>
+      {% endif %}
+      {% if form.name.help_text %}
+        <small class="help-text">{{ form.name.help_text }}</small>
+      {% endif %}
+    </div>
+
+    <!-- Email field -->
+    <div class="form-row {% if form.email.errors %}error{% endif %}">
+      <label for="id_email">{{ form.email.label }}</label>
+      {{ form.email }}
+      {% if form.email.errors %}
+        <div class="error-message">{{ form.email.errors.0 }}</div>
+      {% endif %}
+      {% if form.email.help_text %}
+        <small class="help-text">{{ form.email.help_text }}</small>
+      {% endif %}
+    </div>
+
+    <!-- Comments field -->
+    <div class="form-row {% if form.comments.errors %}error{% endif %}">
+      <label for="id_comments">{{ form.comments.label }}</label>
+      {{ form.comments }}
+      {% if form.comments.errors %}
+        <div class="error-message">{{ form.comments.errors.0 }}</div>
+      {% endif %}
+      {% if form.comments.help_text %}
+        <small class="help-text">{{ form.comments.help_text }}</small>
+      {% endif %}
+    </div>
+
+    <!-- Attachment field -->
+    <div class="form-row {% if form.attachment.errors %}error{% endif %}">
+      <label for="id_attachment">{{ form.attachment.label }}</label>
+      {{ form.attachment }}
+      {% if form.attachment.errors %}
+        <div class="error-message">{{ form.attachment.errors.0 }}</div>
+      {% endif %}
+      {% if form.attachment.help_text %}
+        <small class="help-text">{{ form.attachment.help_text }}</small>
+      {% endif %}
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" id="submit-btn" class="btn btn-primary">Submit Feedback</button>
+      <a href="{% url 'week_four:home' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+
+  <div class="demo-info">
+    <h3>This Demo Demonstrates:</h3>
+    <ul>
+      <li>✓ RadioSelect widget for rating choices</li>
+      <li>✓ ModelForm with RATING_CHOICES</li>
+      <li>✓ Optional fields (name, email, comments)</li>
+      <li>✓ Cross-field validation</li>
+      <li>✓ Contextual success messages based on rating</li>
+      <li>✓ Image upload with file size validation</li>
+    </ul>
+  </div>
+</div>
+
+<script src="{% static 'week_four/js/feedback.js' %}"></script>
+{% endblock %}

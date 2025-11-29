@@ -1,0 +1,118 @@
+{% extends 'week_two/base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'week_four/css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="contact-container">
+  <h1>Contact Us</h1>
+  <p class="form-description">Have questions or feedback? Send us a message and we'll get back to you soon.</p>
+
+  {% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" id="contact-form" novalidate>
+    {% csrf_token %}
+
+    <!-- Display non-field errors -->
+    {% if form.non_field_errors %}
+      <div class="alert alert-error">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <!-- Name field -->
+    <div class="form-row {% if form.name.errors %}error{% endif %}">
+      <label for="id_name">{{ form.name.label }} <span class="required">*</span></label>
+      {{ form.name }}
+      {% if form.name.errors %}
+        <div class="error-message">{{ form.name.errors.0 }}</div>
+      {% endif %}
+      {% if form.name.help_text %}
+        <small class="help-text">{{ form.name.help_text }}</small>
+      {% endif %}
+    </div>
+
+    <!-- Email field -->
+    <div class="form-row {% if form.email.errors %}error{% endif %}">
+      <label for="id_email">{{ form.email.label }} <span class="required">*</span></label>
+      {{ form.email }}
+      {% if form.email.errors %}
+        <div class="error-message">{{ form.email.errors.0 }}</div>
+      {% endif %}
+      {% if form.email.help_text %}
+        <small class="help-text">{{ form.email.help_text }}</small>
+      {% endif %}
+    </div>
+
+    <!-- Subject field -->
+    <div class="form-row {% if form.subject.errors %}error{% endif %}">
+      <label for="id_subject">{{ form.subject.label }}</label>
+      {{ form.subject }}
+      {% if form.subject.errors %}
+        <div class="error-message">{{ form.subject.errors.0 }}</div>
+      {% endif %}
+      {% if form.subject.help_text %}
+        <small class="help-text">{{ form.subject.help_text }}</small>
+      {% endif %}
+    </div>
+
+    <!-- Message field -->
+    <div class="form-row {% if form.message.errors %}error{% endif %}">
+      <label for="id_message">{{ form.message.label }} <span class="required">*</span></label>
+      {{ form.message }}
+      {% if form.message.errors %}
+        <div class="error-message">{{ form.message.errors.0 }}</div>
+      {% endif %}
+      {% if form.message.help_text %}
+        <small class="help-text">{{ form.message.help_text }}</small>
+      {% endif %}
+    </div>
+
+    <!-- Attachment field -->
+    <div class="form-row {% if form.attachment.errors %}error{% endif %}">
+      <label for="id_attachment">{{ form.attachment.label }}</label>
+      {{ form.attachment }}
+      {% if form.attachment.errors %}
+        <div class="error-message">{{ form.attachment.errors.0 }}</div>
+      {% endif %}
+      {% if form.attachment.help_text %}
+        <small class="help-text">{{ form.attachment.help_text }}</small>
+      {% endif %}
+    </div>
+
+    <!-- Honeypot field (hidden) -->
+    {{ form.honeypot }}
+
+    <div class="form-actions">
+      <button type="submit" id="submit-btn" class="btn btn-primary">Send Message</button>
+      <a href="{% url 'week_four:home' %}" class="btn btn-secondary">Back to Home</a>
+    </div>
+  </form>
+  
+  <div class="demo-info">
+    <h3>This Demo Demonstrates:</h3>
+    <ul>
+      <li>✓ POST/Redirect/GET pattern to prevent duplicate submissions</li>
+      <li>✓ CSRF protection with {% verbatim %}{% csrf_token %}{% endverbatim %}</li>
+      <li>✓ Field-level and cross-field validation</li>
+      <li>✓ File upload handling with size and type validation</li>
+      <li>✓ Custom error message display</li>
+      <li>✓ Honeypot field for spam protection</li>
+      <li>✓ JavaScript to disable submit button and prevent double-clicks</li>
+      <li>✓ Auto-fade alerts after 4 seconds</li>
+    </ul>
+  </div>
+</div>
+
+<script src="{% static 'week_four/js/contact.js' %}"></script>
+{% endblock %}

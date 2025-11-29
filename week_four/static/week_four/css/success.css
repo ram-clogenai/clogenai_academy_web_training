@@ -1,0 +1,115 @@
+/* Success Pages Styling */
+.success-container {
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 40px;
+  text-align: center;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.success-icon {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.success-container h1 {
+  color: #28a745;
+  margin-bottom: 15px;
+  font-size: 2rem;
+}
+
+.success-container p {
+  color: #666;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+
+.success-info {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 6px;
+  margin: 25px 0;
+  text-align: left;
+}
+
+.success-info strong {
+  color: #333;
+}
+
+.success-info ul {
+  margin: 10px 0 0 0;
+  padding-left: 20px;
+}
+
+.success-info li {
+  margin: 8px 0;
+  color: #555;
+}
+
+.success-actions {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.success-actions .btn {
+  padding: 12px 30px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.success-actions .btn-primary {
+  background: #667eea;
+  color: white;
+}
+
+.success-actions .btn-primary:hover {
+  background: #5568d3;
+  transform: translateY(-2px);
+}
+
+.success-actions .btn-secondary {
+  background: #e0e7ff;
+  color: #667eea;
+}
+
+.success-actions .btn-secondary:hover {
+  background: #c7d2fe;
+}
+
+@media (max-width: 768px) {
+  .success-container {
+    margin: 30px 15px;
+    padding: 30px 20px;
+  }
+  
+  .success-icon {
+    font-size: 4rem;
+  }
+  
+  .success-container h1 {
+    font-size: 1.5rem;
+  }
+  
+  .success-actions {
+    flex-direction: column;
+  }
+}
