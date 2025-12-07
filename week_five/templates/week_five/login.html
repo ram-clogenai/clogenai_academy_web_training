@@ -1,0 +1,58 @@
+{% extends 'week_five/base.html' %}
+
+{% block title %}Login - Week 5{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Welcome Back</h2>
+                <p>Login to your account</p>
+            </div>
+
+            <form method="post" class="auth-form" novalidate>
+                {% csrf_token %}
+                
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">Username</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <div class="field-error">{{ form.username.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.password.id_for_label }}">Password</label>
+                    {{ form.password }}
+                    {% if form.password.errors %}
+                        <div class="field-error">{{ form.password.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="{% url 'week_five:register' %}">Register here</a></p>
+            </div>
+
+            <div class="learning-note">
+                <h4>🎓 Learning Points</h4>
+                <ul>
+                    <li>authenticate() verifies username and password</li>
+                    <li>login() creates a session for the authenticated user</li>
+                    <li>Session ID is stored in a secure HTTP-only cookie</li>
+                    <li>'next' parameter redirects to original requested page</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

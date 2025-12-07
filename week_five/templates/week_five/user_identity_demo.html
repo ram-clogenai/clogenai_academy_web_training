@@ -1,0 +1,179 @@
+{% extends 'week_five/base.html' %}
+
+{% block title %}User Identity Demo - Week 5{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="demo-header">
+        <h1>👤 User Identity Demo</h1>
+        <p class="subtitle">Exploring Django's User Model and request.user</p>
+    </div>
+
+    <div class="demo-grid">
+        <div class="card">
+            <div class="card-header">
+                <h3>📋 User Model Attributes</h3>
+            </div>
+            <div class="card-body">
+                <table class="info-table">
+                    <tr>
+                        <td><strong>username</strong></td>
+                        <td><code>{{ user.username }}</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>email</strong></td>
+                        <td><code>{{ user.email|default:"Not set" }}</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>first_name</strong></td>
+                        <td><code>{{ user.first_name|default:"Not set" }}</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>last_name</strong></td>
+                        <td><code>{{ user.last_name|default:"Not set" }}</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>is_active</strong></td>
+                        <td><code>{{ user.is_active }}</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>is_staff</strong></td>
+                        <td><code>{{ user.is_staff }}</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>is_superuser</strong></td>
+                        <td><code>{{ user.is_superuser }}</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>date_joined</strong></td>
+                        <td><code>{{ user.date_joined }}</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>last_login</strong></td>
+                        <td><code>{{ user.last_login|default:"Never" }}</code></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>🔍 User Methods & Properties</h3>
+            </div>
+            <div class="card-body">
+                <div class="method-demo">
+                    <div class="method-item">
+                        <code>user.is_authenticated</code>
+                        <span class="result">{{ user.is_authenticated }}</span>
+                    </div>
+                    <div class="method-item">
+                        <code>user.is_anonymous</code>
+                        <span class="result">{{ user.is_anonymous }}</span>
+                    </div>
+                    <div class="method-item">
+                        <code>user.get_full_name()</code>
+                        <span class="result">{{ user.get_full_name|default:"Not set" }}</span>
+                    </div>
+                    <div class="method-item">
+                        <code>user.get_short_name()</code>
+                        <span class="result">{{ user.get_short_name }}</span>
+                    </div>
+                    <div class="method-item">
+                        <code>user.get_username()</code>
+                        <span class="result">{{ user.get_username }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>🎓 Understanding request.user</h3>
+            </div>
+            <div class="card-body">
+                <p>The <code>request.user</code> object is available in every view and template:</p>
+                <ul>
+                    <li>Provided by <code>AuthenticationMiddleware</code></li>
+                    <li>For authenticated users: returns User instance</li>
+                    <li>For anonymous users: returns AnonymousUser instance</li>
+                    <li>Always check <code>user.is_authenticated</code> before accessing user data</li>
+                </ul>
+                
+                <div class="code-example">
+                    <h4>In Views:</h4>
+                    <pre><code>def my_view(request):
+    if request.user.is_authenticated:
+        username = request.user.username
+        email = request.user.email
+    return render(request, 'template.html')</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>In Templates:</h4>
+                    <pre><code>{% templatetag openblock %} if user.is_authenticated {% templatetag closeblock %}
+    Welcome, {% templatetag openvariable %} user.username {% templatetag closevariable %}!
+{% templatetag openblock %} else {% templatetag closeblock %}
+    Please log in.
+{% templatetag openblock %} endif {% templatetag closeblock %}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>🔐 Password Security</h3>
+            </div>
+            <div class="card-body">
+                <p>Django stores passwords securely using hashing:</p>
+                <div class="security-info">
+                    <div class="security-item">
+                        <strong>Hashing Algorithm:</strong>
+                        <span>PBKDF2 with SHA256 (default)</span>
+                    </div>
+                    <div class="security-item">
+                        <strong>Your Password Hash:</strong>
+                        <code class="password-hash">{{ user.password|truncatechars:50 }}</code>
+                    </div>
+                    <div class="security-item">
+                        <strong>Important:</strong>
+                        <span>Passwords are never stored in plain text!</span>
+                    </div>
+                </div>
+
+                <div class="code-example">
+                    <h4>Password Methods:</h4>
+                    <pre><code># Never store plain passwords!
+user.set_password('new_password')  # Hashes password
+user.save()
+
+# Verify password
+if user.check_password('plain_password'):
+    print('Password is correct')</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="learning-section">
+        <h2>🎯 Key Takeaways</h2>
+        <div class="takeaways">
+            <div class="takeaway-item">
+                <span class="number">1</span>
+                <p>Django's User model provides everything needed for authentication</p>
+            </div>
+            <div class="takeaway-item">
+                <span class="number">2</span>
+                <p>Always use <code>set_password()</code> and <code>check_password()</code> for password handling</p>
+            </div>
+            <div class="takeaway-item">
+                <span class="number">3</span>
+                <p><code>request.user</code> is available in all views via AuthenticationMiddleware</p>
+            </div>
+            <div class="takeaway-item">
+                <span class="number">4</span>
+                <p>Use <code>is_authenticated</code> to check if user is logged in</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

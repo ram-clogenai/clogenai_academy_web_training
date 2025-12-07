@@ -1,0 +1,100 @@
+{% extends 'week_five/base.html' %}
+
+{% block title %}Home - Week 5 Authentication{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero-section">
+        <h1>🔐 Week 5: Authentication & User Management</h1>
+        <p class="subtitle">Learn Django's powerful built-in authentication system</p>
+    </div>
+
+    <div class="info-cards">
+        <div class="card">
+            <div class="card-icon">👥</div>
+            <h3>User Registration</h3>
+            <p>Secure sign-up system with password validation and email verification</p>
+            {% if not user.is_authenticated %}
+                <a href="{% url 'week_five:register' %}" class="btn btn-primary">Create Account</a>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔑</div>
+            <h3>Login System</h3>
+            <p>Session-based authentication with secure credential verification</p>
+            {% if not user.is_authenticated %}
+                <a href="{% url 'week_five:login' %}" class="btn btn-primary">Login</a>
+            {% else %}
+                <a href="{% url 'week_five:dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Access Control</h3>
+            <p>Role-based permissions and protected routes using decorators</p>
+            {% if user.is_authenticated %}
+                <a href="{% url 'week_five:user_identity_demo' %}" class="btn btn-primary">View Demo</a>
+            {% else %}
+                <span class="text-muted">Login to access</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="stats-section">
+        <h2>Learning Topics Covered</h2>
+        <div class="topics-grid">
+            <div class="topic-item">
+                <span class="topic-number">1</span>
+                <div class="topic-content">
+                    <h4>Django Authentication System</h4>
+                    <p>User model, authenticate(), login(), logout()</p>
+                </div>
+            </div>
+            <div class="topic-item">
+                <span class="topic-number">2</span>
+                <div class="topic-content">
+                    <h4>User Registration Flow</h4>
+                    <p>UserCreationForm, validation, secure passwords</p>
+                </div>
+            </div>
+            <div class="topic-item">
+                <span class="topic-number">3</span>
+                <div class="topic-content">
+                    <h4>Login & Logout</h4>
+                    <p>Session management, credential verification</p>
+                </div>
+            </div>
+            <div class="topic-item">
+                <span class="topic-number">4</span>
+                <div class="topic-content">
+                    <h4>Access Control</h4>
+                    <p>@login_required, permissions, role checks</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if user.is_authenticated %}
+        <div class="welcome-banner">
+            <h2>Welcome, {{ user.username }}! 👋</h2>
+            <p>You are currently logged in. Total registered users: <strong>{{ total_users }}</strong></p>
+            <div class="quick-links">
+                <a href="{% url 'week_five:dashboard' %}" class="btn btn-secondary">Dashboard</a>
+                <a href="{% url 'week_five:user_identity_demo' %}" class="btn btn-secondary">User Info</a>
+                <a href="{% url 'week_five:session_info' %}" class="btn btn-secondary">Sessions</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="cta-section">
+            <h2>Get Started</h2>
+            <p>Create an account to explore Django authentication features</p>
+            <div class="cta-buttons">
+                <a href="{% url 'week_five:register' %}" class="btn btn-primary btn-large">Register Now</a>
+                <a href="{% url 'week_five:login' %}" class="btn btn-secondary btn-large">Login</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

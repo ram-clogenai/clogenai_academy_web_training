@@ -1,0 +1,113 @@
+{% extends 'week_five/base.html' %}
+
+{% block title %}Staff Area - Week 5{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="staff-header">
+        <h1>🛡️ Staff Control Panel</h1>
+        <p class="subtitle">This area is restricted to staff members only</p>
+    </div>
+
+    <div class="alert alert-info">
+        <strong>Access Control Demo:</strong> This page uses <code>@user_passes_test(is_staff)</code> decorator to restrict access to staff members only.
+    </div>
+
+    <div class="staff-content">
+        <div class="card">
+            <div class="card-header">
+                <h3>👥 User Management</h3>
+            </div>
+            <div class="card-body">
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Date Joined</th>
+                            <th>Status</th>
+                            <th>Permissions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in all_users %}
+                        <tr>
+                            <td>
+                                <strong>{{ user.username }}</strong>
+                                {% if user == request.user %}
+                                    <span class="badge badge-primary">You</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ user.email|default:"—" }}</td>
+                            <td>{{ user.date_joined|date:"M d, Y" }}</td>
+                            <td>
+                                {% if user.is_active %}
+                                    <span class="badge badge-success">Active</span>
+                                {% else %}
+                                    <span class="badge badge-danger">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if user.is_superuser %}
+                                    <span class="badge badge-danger">Superuser</span>
+                                {% elif user.is_staff %}
+                                    <span class="badge badge-warning">Staff</span>
+                                {% else %}
+                                    <span class="badge badge-secondary">User</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center">No users found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="info-cards">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🔐 Role-Based Access Control</h4>
+                </div>
+                <div class="card-body">
+                    <p>Django provides several ways to implement role-based access:</p>
+                    <ul>
+                        <li><strong>is_staff:</strong> Can access admin site</li>
+                        <li><strong>is_superuser:</strong> Has all permissions</li>
+                        <li><strong>is_active:</strong> Account is enabled</li>
+                        <li><strong>Groups:</strong> Organize users by role</li>
+                        <li><strong>Permissions:</strong> Granular access control</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>💡 Implementation Example</h4>
+                </div>
+                <div class="card-body">
+                    <div class="code-example">
+                        <pre><code>def is_staff(user):
+    return user.is_staff
+
+@login_required
+@user_passes_test(is_staff)
+def staff_only(request):
+    # Only staff can access
+    return render(request, 'staff.html')</code></pre>
+                    </div>
+                    <p><strong>How it works:</strong></p>
+                    <ol>
+                        <li>User must be logged in (@login_required)</li>
+                        <li>User must pass the is_staff test</li>
+                        <li>Failed test redirects to dashboard</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

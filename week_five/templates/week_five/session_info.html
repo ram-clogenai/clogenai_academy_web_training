@@ -1,0 +1,288 @@
+{% extends 'week_five/base.html' %}
+
+{% block title %}Session Management - Week 5{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="info-header">
+        <h1>🔄 Django Session Management</h1>
+        <p class="subtitle">Understanding how Django maintains user state</p>
+    </div>
+
+    <div class="alert alert-info">
+        <strong>📚 Theoretical Overview:</strong> This page explains Django's session framework conceptually. Session implementation is covered theoretically in Week 5.
+    </div>
+
+    <div class="session-content">
+        <div class="card">
+            <div class="card-header">
+                <h3>🤔 What Are Sessions?</h3>
+            </div>
+            <div class="card-body">
+                <p>HTTP is <strong>stateless</strong> - each request is independent. Sessions solve this by:</p>
+                <ul>
+                    <li>Maintaining user state across multiple requests</li>
+                    <li>Storing data specific to each user</li>
+                    <li>Enabling features like authentication, shopping carts, preferences</li>
+                    <li>Working through session IDs stored in cookies</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>🔧 How Django Sessions Work</h3>
+            </div>
+            <div class="card-body">
+                <div class="session-flow">
+                    <div class="flow-step">
+                        <span class="step-number">1</span>
+                        <div class="step-content">
+                            <h4>User Logs In</h4>
+                            <p>Django's <code>login()</code> function is called</p>
+                        </div>
+                    </div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">
+                        <span class="step-number">2</span>
+                        <div class="step-content">
+                            <h4>Session Created</h4>
+                            <p>A unique session ID is generated</p>
+                        </div>
+                    </div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">
+                        <span class="step-number">3</span>
+                        <div class="step-content">
+                            <h4>Session Stored</h4>
+                            <p>Session data saved in database (django_session table)</p>
+                        </div>
+                    </div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">
+                        <span class="step-number">4</span>
+                        <div class="step-content">
+                            <h4>Cookie Sent</h4>
+                            <p>Session ID sent to browser as <code>sessionid</code> cookie</p>
+                        </div>
+                    </div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">
+                        <span class="step-number">5</span>
+                        <div class="step-content">
+                            <h4>Subsequent Requests</h4>
+                            <p>Browser sends cookie with each request</p>
+                        </div>
+                    </div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">
+                        <span class="step-number">6</span>
+                        <div class="step-content">
+                            <h4>Session Retrieved</h4>
+                            <p>Django loads session data using the session ID</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-cards">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🗄️ Session Storage Backends</h4>
+                </div>
+                <div class="card-body">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Backend</th>
+                                <th>Description</th>
+                                <th>Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>database</code></td>
+                                <td>Stores in django_session table</td>
+                                <td>Default, suitable for most apps</td>
+                            </tr>
+                            <tr>
+                                <td><code>cache</code></td>
+                                <td>Stores in cache (Redis, Memcached)</td>
+                                <td>High-performance applications</td>
+                            </tr>
+                            <tr>
+                                <td><code>file</code></td>
+                                <td>Stores in file system</td>
+                                <td>Development/testing</td>
+                            </tr>
+                            <tr>
+                                <td><code>cookie</code></td>
+                                <td>Stores in encrypted cookie</td>
+                                <td>Serverless/stateless setups</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>🔐 Session Security</h4>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>HTTP-Only Cookies:</strong> Cannot be accessed by JavaScript</li>
+                        <li><strong>Secure Flag:</strong> Transmitted only over HTTPS in production</li>
+                        <li><strong>Session Expiry:</strong> Automatic cleanup of old sessions</li>
+                        <li><strong>CSRF Protection:</strong> Prevents cross-site attacks</li>
+                        <li><strong>Session Rotation:</strong> New session ID after login</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>⚙️ Session Configuration</h3>
+            </div>
+            <div class="card-body">
+                <div class="code-example">
+                    <h4>settings.py:</h4>
+                    <pre><code># Session engine (default: database)
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+
+# Cookie settings
+SESSION_COOKIE_NAME = 'sessionid'
+SESSION_COOKIE_AGE = 1209600  # 2 weeks in seconds
+SESSION_COOKIE_HTTPONLY = True  # Cannot access via JS
+SESSION_COOKIE_SECURE = False  # Set True in production (HTTPS)
+
+# Session behavior
+SESSION_SAVE_EVERY_REQUEST = False  # Update session on every request
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False  # Keep session after browser close</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>💻 Working with Sessions (Conceptual)</h3>
+            </div>
+            <div class="card-body">
+                <div class="code-example">
+                    <h4>Storing Data in Sessions:</h4>
+                    <pre><code># Set session data
+request.session['favorite_color'] = 'blue'
+request.session['cart_items'] = [1, 2, 3]
+
+# Get session data
+color = request.session.get('favorite_color', 'default')
+
+# Check if key exists
+if 'favorite_color' in request.session:
+    print(request.session['favorite_color'])
+
+# Delete session key
+del request.session['favorite_color']
+
+# Clear all session data
+request.session.flush()  # Also deletes session from backend</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>Session in Authentication:</h4>
+                    <pre><code>from django.contrib.auth import login, logout
+
+# Login creates session with user ID
+def login_view(request):
+    user = authenticate(username=..., password=...)
+    if user:
+        login(request, user)  # Creates session
+        # Session now contains: {'_auth_user_id': '1', ...}
+
+# Logout clears session
+def logout_view(request):
+    logout(request)  # Clears session and removes cookie</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>📊 Session Lifecycle</h3>
+            </div>
+            <div class="card-body">
+                <table class="lifecycle-table">
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>What Happens</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>User Logs In</strong></td>
+                            <td>New session created with user ID</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Session Active</strong></td>
+                            <td>Cookie sent with every request</td>
+                            <td>2 weeks (default)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Session Expires</strong></td>
+                            <td>Automatic after SESSION_COOKIE_AGE</td>
+                            <td>Configurable</td>
+                        </tr>
+                        <tr>
+                            <td><strong>User Logs Out</strong></td>
+                            <td>Session flushed, cookie deleted</td>
+                            <td>Immediate</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Browser Closes</strong></td>
+                            <td>Session preserved (unless configured otherwise)</td>
+                            <td>—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="learning-section">
+        <h2>🎯 Key Concepts</h2>
+        <div class="concepts-grid">
+            <div class="concept-card">
+                <h4>Session ID</h4>
+                <p>Unique identifier stored in cookie, links browser to server-side session data</p>
+            </div>
+            <div class="concept-card">
+                <h4>Session Data</h4>
+                <p>Dictionary-like object storing user-specific information on server</p>
+            </div>
+            <div class="concept-card">
+                <h4>Cookie</h4>
+                <p>Small file stored in browser containing session ID, sent with each request</p>
+            </div>
+            <div class="concept-card">
+                <h4>Middleware</h4>
+                <p>SessionMiddleware processes requests and makes session available</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-warning">
+        <strong>⚠️ Best Practices:</strong>
+        <ul>
+            <li>Don't store large objects in sessions (use database instead)</li>
+            <li>Clear expired sessions regularly: <code>python manage.py clearsessions</code></li>
+            <li>Use secure cookies (HTTPS) in production</li>
+            <li>Set appropriate expiry times based on security needs</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

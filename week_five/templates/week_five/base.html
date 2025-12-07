@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Week 5 - Authentication{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'week_five/css/auth.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="{% url 'week_five:home' %}">🔐 Django Auth Demo</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{% url 'week_five:home' %}">Home</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'week_five:dashboard' %}">Dashboard</a></li>
+                    <li><a href="{% url 'week_five:user_identity_demo' %}">User Info</a></li>
+                    {% if user.is_staff %}
+                        <li><a href="{% url 'week_five:staff_only' %}">Staff Area</a></li>
+                    {% endif %}
+                    <li><a href="{% url 'week_five:session_info' %}">Sessions</a></li>
+                    <li class="user-info">
+                        <span>👤 {{ user.username }}</span>
+                    </li>
+                    <li><a href="{% url 'week_five:logout' %}" class="btn-logout">Logout</a></li>
+                {% else %}
+                    <li><a href="{% url 'week_five:login' %}">Login</a></li>
+                    <li><a href="{% url 'week_five:register' %}" class="btn-register">Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    {% if messages %}
+        <div class="messages-container">
+            <div class="container">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Django Training Academy | Week 5: Authentication & User Management</p>
+        </div>
+    </footer>
+</body>
+</html>

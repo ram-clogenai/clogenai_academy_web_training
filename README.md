@@ -1,8 +1,8 @@
-# Week 2 Training - Django Application
+# Django Training - Multi-Week Application
 
-This Django application demonstrates the Week 2 training content for interns learning Django.
+This Django application demonstrates progressive training content for interns learning Django, covering Weeks 2-5.
 
-## Setup Instructions
+## Quick Start
 
 1. **Activate Virtual Environment**
    ```bash
@@ -14,13 +14,123 @@ This Django application demonstrates the Week 2 training content for interns lea
    python manage.py migrate
    ```
 
-3. **Start Development Server**
+3. **Create Superuser (for Week 5)**
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+4. **Start Development Server**
    ```bash
    python manage.py runserver
    ```
 
-4. **Access the Application**
-   Open your browser and navigate to: `http://127.0.0.1:8000/`
+5. **Access the Application**
+   - Week 2 (Blog): `http://127.0.0.1:8000/`
+   - Week 3 (Models): `http://127.0.0.1:8000/week3/`
+   - Week 4 (Forms): `http://127.0.0.1:8000/week4/`
+   - Week 5 (Auth): `http://127.0.0.1:8000/week5/`
+
+---
+
+## 📚 Training Content by Week
+
+### Week 2: Views, Templates & Static Files
+
+**Topics Covered:**
+- Structuring Views and URL Routing
+- Working with Context Data
+- Template Inheritance (DRY Principle)
+- Static Files Management (CSS, JavaScript, Images)
+- Context Processors for Global Variables
+
+**Available Routes:**
+- `/` - Blog homepage with post list
+- `/posts/<id>/` - Individual blog post
+- `/about/` - About page
+- `/hello/` - Basic greeting page
+- `/hello/<username>/` - Personalized greeting
+- `/polls/` - Poll results display
+
+📖 **[View Week 2 Session Guide](WEEK_2_SESSION_GUIDE.md)**
+
+---
+
+### Week 3: Models & Database
+
+**Topics Covered:**
+- Django ORM (Object-Relational Mapping)
+- Model design and relationships
+- QuerySet API and filtering
+- Database migrations
+- Admin interface customization
+
+**Available Routes:**
+- `/week3/students/` - Student list with enrollment data
+- `/week3/students/<id>/` - Student detail page
+- `/week3/courses/` - Course listing
+- `/week3/analytics/` - Enrollment analytics
+
+📖 **[View Week 3 Session Guide](WEEK_3_SESSION_GUIDE.md)**
+
+---
+
+### Week 4: Forms & User Interaction
+
+**Topics Covered:**
+- Django Forms framework
+- Form rendering and validation
+- POST/Redirect/GET pattern
+- CSRF protection
+- Messages framework
+- AJAX form submission
+- Frontend: HTML, CSS, JavaScript basics
+
+**Available Routes:**
+- `/week4/` - Week 4 home page
+- `/week4/contact/` - Contact form demo
+- `/week4/newsletter/` - Newsletter subscription
+- `/week4/feedback/` - Feedback form with AJAX
+- `/week4/styled-contact/` - Styled contact form
+- `/week4/form-demo/` - Form rendering techniques
+
+📖 **[View Week 4 Session Guide](WEEK_4_SESSION_GUIDE.md)**
+
+---
+
+### Week 5: Authentication & User Management ✨ NEW
+
+**Topics Covered:**
+- Django authentication system
+- User registration (sign-up) with validation
+- Login and logout functionality
+- Session management (theory)
+- Access control with decorators
+- Role-based permissions
+- Password security and hashing
+- CSRF protection
+
+**Available Routes:**
+- `/week5/` - Authentication system overview
+- `/week5/register/` - User registration form
+- `/week5/login/` - Login page
+- `/week5/logout/` - Logout action
+- `/week5/dashboard/` - Protected user dashboard
+- `/week5/staff/` - Staff-only area (role-based access)
+- `/week5/user-identity/` - User model exploration
+- `/week5/session-info/` - Session management theory
+
+**Key Features:**
+- ✅ Secure password hashing (PBKDF2)
+- ✅ Form validation and error handling
+- ✅ Django messages framework integration
+- ✅ `@login_required` decorator for protected views
+- ✅ `@user_passes_test` for role-based access
+- ✅ Customized authentication forms
+- ✅ Professional UI with responsive design
+
+📖 **[View Week 5 Session Guide](WEEK_5_SESSION_GUIDE.md)**
+
+---
 
 ## Week 2 Training Content
 

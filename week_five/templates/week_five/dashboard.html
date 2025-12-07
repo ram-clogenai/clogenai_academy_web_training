@@ -1,0 +1,127 @@
+{% extends 'week_five/base.html' %}
+
+{% block title %}Dashboard - Week 5{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="dashboard-header">
+        <h1>Welcome to Your Dashboard, {{ user.username }}! 👋</h1>
+        <p class="subtitle">This is a protected page - only accessible to authenticated users</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h3>👤 Your Profile</h3>
+            </div>
+            <div class="card-body">
+                <div class="profile-info">
+                    <div class="info-row">
+                        <span class="label">Username:</span>
+                        <span class="value">{{ user.username }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Email:</span>
+                        <span class="value">{{ user.email|default:"Not provided" }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Status:</span>
+                        <span class="value">
+                            {% if user.is_staff %}
+                                <span class="badge badge-staff">Staff Member</span>
+                            {% else %}
+                                <span class="badge badge-user">Regular User</span>
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Member Since:</span>
+                        <span class="value">{{ user.date_joined|date:"F d, Y" }}</span>
+                    </div>
+                    {% if user.last_login %}
+                    <div class="info-row">
+                        <span class="label">Last Login:</span>
+                        <span class="value">{{ user.last_login|date:"F d, Y g:i A" }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h3>🔐 Authentication Status</h3>
+            </div>
+            <div class="card-body">
+                <div class="status-info">
+                    <div class="status-item">
+                        <span class="status-icon">✅</span>
+                        <div>
+                            <strong>Authenticated</strong>
+                            <p>You are currently logged in</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">{{ user.is_active|yesno:"✅,❌" }}</span>
+                        <div>
+                            <strong>Account Active</strong>
+                            <p>Your account is {{ user.is_active|yesno:"active,inactive" }}</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">{{ user.is_staff|yesno:"✅,❌" }}</span>
+                        <div>
+                            <strong>Staff Access</strong>
+                            <p>{{ user.is_staff|yesno:"Granted,Not granted" }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h3>🎯 Quick Actions</h3>
+            </div>
+            <div class="card-body">
+                <div class="action-buttons">
+                    <a href="{% url 'week_five:user_identity_demo' %}" class="btn btn-secondary btn-block">
+                        View User Identity Demo
+                    </a>
+                    <a href="{% url 'week_five:session_info' %}" class="btn btn-secondary btn-block">
+                        Learn About Sessions
+                    </a>
+                    {% if user.is_staff %}
+                        <a href="{% url 'week_five:staff_only' %}" class="btn btn-primary btn-block">
+                            Access Staff Area
+                        </a>
+                    {% endif %}
+                    <a href="{% url 'admin:index' %}" class="btn btn-secondary btn-block" target="_blank">
+                        Django Admin Panel
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card learning-card">
+            <div class="card-header">
+                <h3>🎓 What's Protecting This Page?</h3>
+            </div>
+            <div class="card-body">
+                <div class="code-example">
+                    <pre><code>@login_required(login_url='week_five:login')
+def dashboard(request):
+    return render(request, 'dashboard.html')</code></pre>
+                </div>
+                <p>The <code>@login_required</code> decorator ensures:</p>
+                <ul>
+                    <li>Only authenticated users can access this view</li>
+                    <li>Unauthenticated users are redirected to login page</li>
+                    <li>The 'next' parameter preserves the intended destination</li>
+                    <li>Session cookies maintain authentication state</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
