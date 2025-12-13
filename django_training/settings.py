@@ -41,6 +41,13 @@ INSTALLED_APPS = [
     'week_three',
     'week_four',
     'week_five',
+    'week_six',
+    # Django REST Framework
+    'rest_framework',
+    'rest_framework.authtoken',
+    'django_filters',
+    # API Documentation
+    'drf_spectacular',
 ]
 
 MIDDLEWARE = [
@@ -133,3 +140,72 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = 'week_five:login'
 LOGIN_REDIRECT_URL = 'week_five:dashboard'
 LOGOUT_REDIRECT_URL = 'week_five:home'
+
+
+# =============================================================================
+# Django REST Framework Settings
+# =============================================================================
+
+REST_FRAMEWORK = {
+    # Default authentication classes
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+    
+    # Default permission classes
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticatedOrReadOnly',
+    ],
+    
+    # Default renderer classes
+    'DEFAULT_RENDERER_CLASSES': [
+        'rest_framework.renderers.JSONRenderer',
+        'rest_framework.renderers.BrowsableAPIRenderer',  # Enable browsable API
+    ],
+    
+    # Default filter backends
+    'DEFAULT_FILTER_BACKENDS': [
+        'django_filters.rest_framework.DjangoFilterBackend',
+        'rest_framework.filters.SearchFilter',
+        'rest_framework.filters.OrderingFilter',
+    ],
+    
+    # Pagination
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 10,
+    
+    # Schema generation (for drf-spectacular)
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+
+# =============================================================================
+# drf-spectacular Settings (API Documentation)
+# =============================================================================
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Django Training API',
+    'DESCRIPTION': 'Week 6: REST APIs with Django REST Framework - Training Application',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    
+    # Organize endpoints by tags
+    'TAGS': [
+        {'name': 'Students', 'description': 'Student management endpoints'},
+        {'name': 'Courses', 'description': 'Course management endpoints'},
+        {'name': 'Enrollments', 'description': 'Enrollment management endpoints'},
+        {'name': 'Authentication', 'description': 'Authentication endpoints'},
+    ],
+    
+    # Contact information
+    'CONTACT': {
+        'name': 'Django Training Team',
+        'email': 'training@example.com',
+    },
+    
+    # License
+    'LICENSE': {
+        'name': 'MIT License',
+    },
+}

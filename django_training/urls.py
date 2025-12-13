@@ -23,4 +23,5 @@ urlpatterns = [
     path('week3/', include('week_three.urls')),
     path('week4/', include('week_four.urls')),
     path('week5/', include('week_five.urls')),
+    path('api/', include('week_six.urls')),  # Week 6: REST API endpoints
 ]

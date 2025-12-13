@@ -1,6 +1,6 @@
 # Django Training - Multi-Week Application
 
-This Django application demonstrates progressive training content for interns learning Django, covering Weeks 2-5.
+This Django application demonstrates progressive training content for interns learning Django, covering Weeks 2-6.
 
 ## Quick Start
 
@@ -9,26 +9,32 @@ This Django application demonstrates progressive training content for interns le
    source .venv/bin/activate
    ```
 
-2. **Run Migrations**
+2. **Install Dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Run Migrations**
    ```bash
    python manage.py migrate
    ```
 
-3. **Create Superuser (for Week 5)**
+4. **Create Superuser (for Week 5 & 6)**
    ```bash
    python manage.py createsuperuser
    ```
 
-4. **Start Development Server**
+5. **Start Development Server**
    ```bash
    python manage.py runserver
    ```
 
-5. **Access the Application**
+6. **Access the Application**
    - Week 2 (Blog): `http://127.0.0.1:8000/`
    - Week 3 (Models): `http://127.0.0.1:8000/week3/`
    - Week 4 (Forms): `http://127.0.0.1:8000/week4/`
    - Week 5 (Auth): `http://127.0.0.1:8000/week5/`
+   - Week 6 (REST API): `http://127.0.0.1:8000/api/`
 
 ---
 
@@ -129,6 +135,45 @@ This Django application demonstrates progressive training content for interns le
 - ✅ Professional UI with responsive design
 
 📖 **[View Week 5 Session Guide](WEEK_5_SESSION_GUIDE.md)**
+
+---
+
+### Week 6: REST APIs with Django REST Framework ✨ NEW
+
+**Topics Covered:**
+- Introduction to APIs & REST concepts
+- HTTP methods (GET, POST, PUT, PATCH, DELETE)
+- Django REST Framework setup and configuration
+- Serializers (ModelSerializer, validation, nested serializers)
+- ViewSets & Routers for CRUD operations
+- API Authentication (Token, Session)
+- Custom Permissions
+- API Documentation with drf-spectacular (Swagger/OpenAPI)
+
+**Available API Endpoints:**
+- `/api/` - API root (list of all endpoints)
+- `/api/students/` - Student CRUD operations
+- `/api/courses/` - Course CRUD operations
+- `/api/enrollments/` - Enrollment management
+- `/api/hello/` - Simple welcome endpoint
+- `/api/token/` - Get authentication token
+- `/api/my-profile/` - Current user profile (protected)
+- `/api/admin-stats/` - Admin statistics (admin only)
+- `/api/docs/` - Swagger UI documentation
+- `/api/redoc/` - ReDoc documentation
+- `/api/schema/` - OpenAPI schema (JSON)
+
+**Key Features:**
+- ✅ Full CRUD with ModelViewSet
+- ✅ Token Authentication
+- ✅ Custom Permission Classes
+- ✅ Search, Filter, and Ordering
+- ✅ Pagination
+- ✅ Browsable API for testing
+- ✅ Interactive Swagger documentation
+- ✅ Nested serializers for related data
+
+📖 **[View Week 6 Session Guide](WEEK_6_SESSION_GUIDE.md)**
 
 ---
 
