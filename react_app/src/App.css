@@ -1,0 +1,32 @@
+/* 
+ * Week 7: App Component Styles
+ * Layout structure for the main application
+ */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: var(--spacing-xl) 0;
+  background-color: var(--bg-secondary);
+}
+
+/* Page Transitions */
+.main-content > .container {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

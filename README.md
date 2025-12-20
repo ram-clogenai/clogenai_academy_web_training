@@ -1,6 +1,6 @@
 # Django Training - Multi-Week Application
 
-This Django application demonstrates progressive training content for interns learning Django, covering Weeks 2-6.
+This Django application demonstrates progressive training content for interns learning Django, covering Weeks 2-7.
 
 ## Quick Start
 
@@ -35,6 +35,7 @@ This Django application demonstrates progressive training content for interns le
    - Week 4 (Forms): `http://127.0.0.1:8000/week4/`
    - Week 5 (Auth): `http://127.0.0.1:8000/week5/`
    - Week 6 (REST API): `http://127.0.0.1:8000/api/`
+   - Week 7 (React): `http://localhost:5173/` (see Week 7 setup below)
 
 ---
 
@@ -174,6 +175,57 @@ This Django application demonstrates progressive training content for interns le
 - ✅ Nested serializers for related data
 
 📖 **[View Week 6 Session Guide](WEEK_6_SESSION_GUIDE.md)**
+
+---
+
+### Week 7: React Basics & API Integration ✨ NEW
+
+**Topics Covered:**
+- Introduction to React and component-based architecture
+- Setting up React with Vite
+- Functional components and JSX
+- State management with useState hook
+- Side effects with useEffect hook
+- Fetching data from Django REST APIs
+- Handling loading, error, and empty states
+- Basic CSS styling in React
+- CORS configuration for Django + React
+
+**React App Setup:**
+```bash
+# Install Node.js dependencies (first time only)
+cd react_app
+npm install
+
+# Start React development server
+npm run dev
+```
+
+**Available Pages (React App - http://localhost:5173):**
+- `/` - Home page with API connection status
+- `Courses` - List of courses from Django API
+- `Students` - List of students from Django API
+- Click on items to view details
+
+**Key Features:**
+- ✅ Vite for fast development
+- ✅ Functional components with hooks
+- ✅ Real-time data from Django REST API
+- ✅ Loading and error state handling
+- ✅ Responsive CSS styling
+- ✅ Environment variables for API URL
+- ✅ CORS configured for development
+
+**Running Both Servers:**
+```bash
+# Terminal 1: Django
+python manage.py runserver
+
+# Terminal 2: React
+cd react_app && npm run dev
+```
+
+📖 **[View Week 7 Session Guide](WEEK_7_SESSION_GUIDE.md)**
 
 ---
 

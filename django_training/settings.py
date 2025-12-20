@@ -48,11 +48,15 @@ INSTALLED_APPS = [
     'django_filters',
     # API Documentation
     'drf_spectacular',
+    # Week 7: CORS Headers for React Integration
+    'corsheaders',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    # CORS middleware must be placed before CommonMiddleware
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -209,3 +213,24 @@ SPECTACULAR_SETTINGS = {
         'name': 'MIT License',
     },
 }
+
+
+# =============================================================================
+# Week 7: CORS Settings (Cross-Origin Resource Sharing)
+# =============================================================================
+# CORS allows your React frontend (running on a different port) to make
+# requests to your Django backend.
+
+# Allow requests from React development servers (Vite and CRA)
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",      # Vite default
+    "http://127.0.0.1:5173",      # Vite default (alternative)
+    "http://localhost:3000",       # Create React App default
+    "http://127.0.0.1:3000",       # Create React App default (alternative)
+]
+
+# Allow credentials (cookies, authorization headers) to be included in requests
+CORS_ALLOW_CREDENTIALS = True
+
+# In development, you can also use this to allow all origins (NOT for production!)
+# CORS_ALLOW_ALL_ORIGINS = True

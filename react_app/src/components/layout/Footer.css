@@ -1,0 +1,27 @@
+/* 
+ * Week 7: Footer Component Styles 
+ */
+
+.footer {
+  background-color: var(--secondary-color);
+  color: var(--text-white);
+  padding: var(--spacing-lg) 0;
+  margin-top: auto;
+}
+
+.footer-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 0.95rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.footer-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
