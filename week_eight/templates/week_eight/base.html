@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ page_title|default:"AI Features" }}{% endblock %} | Week 8</title>
+    <link rel="stylesheet" href="{% static 'week_eight/css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'week_eight:home' %}" class="nav-brand">
+                🤖 Week 8: AI Features
+            </a>
+            <ul class="nav-links">
+                <li><a href="{% url 'week_eight:home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>Home</a></li>
+                <li><a href="{% url 'week_eight:chatbot' %}" {% if request.resolver_match.url_name == 'chatbot' %}class="active"{% endif %}>Chatbot</a></li>
+                <li><a href="{% url 'week_eight:summarizer' %}" {% if request.resolver_match.url_name == 'summarizer' %}class="active"{% endif %}>Summarizer</a></li>
+                <li><a href="{% url 'week_eight:qa' %}" {% if request.resolver_match.url_name == 'qa' %}class="active"{% endif %}>Q&A</a></li>
+                <li><a href="{% url 'week_eight:rewriter' %}" {% if request.resolver_match.url_name == 'rewriter' %}class="active"{% endif %}>Rewriter</a></li>
+                <li><a href="{% url 'week_eight:playground' %}" {% if request.resolver_match.url_name == 'playground' %}class="active"{% endif %}>Playground</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                    <button class="close-btn" onclick="this.parentElement.remove()">×</button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Django Training - Week 8: AI Features in Web Apps</p>
+            <p class="text-muted">Learn to integrate AI APIs into your Django applications</p>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,95 @@
+{% extends 'week_eight/base.html' %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>🤖 AI Features in Web Apps</h1>
+    <p class="lead">Learn how to integrate AI-powered features into your Django applications</p>
+    
+    {% if not is_ai_configured %}
+    <div class="alert alert-warning">
+        <strong>⚠️ AI Service Not Configured</strong>
+        <p>To use the AI features, set your <code>OPENAI_API_KEY</code> environment variable:</p>
+        <pre>export OPENAI_API_KEY='your-api-key-here'</pre>
+        <p>Then restart the Django server.</p>
+    </div>
+    {% else %}
+    <div class="alert alert-success">
+        <strong>✅ AI Service Configured</strong>
+        <p>Your AI API key is set and ready to use!</p>
+    </div>
+    {% endif %}
+</div>
+
+<section class="features-section">
+    <h2>Available AI Features</h2>
+    <div class="features-grid">
+        {% for feature in features %}
+        <div class="feature-card">
+            <div class="feature-icon">{{ feature.icon }}</div>
+            <h3>{{ feature.name }}</h3>
+            <p>{{ feature.description }}</p>
+            <a href="{% url feature.url %}" class="btn btn-primary">Try it →</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="info-section">
+    <h2>What You'll Learn</h2>
+    <div class="info-grid">
+        <div class="info-card">
+            <h3>🔌 API Integration</h3>
+            <ul>
+                <li>Connect to AI providers (OpenAI, Gemini, Anthropic)</li>
+                <li>Handle API authentication securely</li>
+                <li>Process API responses</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h3>✍️ Prompt Engineering</h3>
+            <ul>
+                <li>Write effective system prompts</li>
+                <li>Structure user prompts for best results</li>
+                <li>Use different prompt patterns</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h3>🛡️ Safety & Validation</h3>
+            <ul>
+                <li>Validate user input</li>
+                <li>Sanitize content before AI processing</li>
+                <li>Handle errors gracefully</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h3>🔧 Best Practices</h3>
+            <ul>
+                <li>Secure API key storage</li>
+                <li>Rate limiting concepts</li>
+                <li>Logging and debugging</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="setup-section">
+    <h2>Quick Setup</h2>
+    <div class="code-block">
+        <h4>1. Get an API Key</h4>
+        <p>Sign up at <a href="https://platform.openai.com" target="_blank">OpenAI Platform</a> and create an API key.</p>
+        
+        <h4>2. Set Environment Variable</h4>
+        <pre><code># On macOS/Linux
+export OPENAI_API_KEY='sk-your-api-key-here'
+
+# Or add to your .env file
+OPENAI_API_KEY=sk-your-api-key-here</code></pre>
+        
+        <h4>3. Install Required Package</h4>
+        <pre><code>pip install openai</code></pre>
+        
+        <h4>4. Restart Django Server</h4>
+        <pre><code>python manage.py runserver</code></pre>
+    </div>
+</section>
+{% endblock %}

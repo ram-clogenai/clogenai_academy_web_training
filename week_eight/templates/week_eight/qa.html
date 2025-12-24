@@ -1,0 +1,86 @@
+{% extends 'week_eight/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>❓ Question & Answer</h1>
+    <p class="lead">Ask questions and get intelligent AI-powered answers</p>
+</div>
+
+<div class="ai-interface">
+    <div class="input-section">
+        <form method="post" class="ai-form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.question.id_for_label }}">{{ form.question.label }}</label>
+                {{ form.question }}
+                {% if form.question.help_text %}
+                <small class="form-help">{{ form.question.help_text }}</small>
+                {% endif %}
+                {% if form.question.errors %}
+                <div class="form-errors">
+                    {% for error in form.question.errors %}
+                    <span class="error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.context.id_for_label }}">{{ form.context.label }}</label>
+                {{ form.context }}
+                {% if form.context.help_text %}
+                <small class="form-help">{{ form.context.help_text }}</small>
+                {% endif %}
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-large">
+                Get Answer ❓
+            </button>
+        </form>
+    </div>
+
+    {% if ai_response %}
+    <div class="response-section">
+        <div class="response-header">
+            <h3>💡 Answer</h3>
+            {% if response_time %}
+            <span class="response-meta">Response time: {{ response_time }}ms</span>
+            {% endif %}
+        </div>
+        
+        {% if question %}
+        <div class="qa-question">
+            <strong>Question:</strong> {{ question }}
+        </div>
+        {% endif %}
+        
+        {% if context_provided %}
+        <div class="qa-context-badge">
+            <span>📄 Using provided context</span>
+        </div>
+        {% endif %}
+        
+        <div class="qa-answer">
+            {{ ai_response|linebreaks }}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<div class="info-box">
+    <h3>💡 Q&A Modes</h3>
+    <ul>
+        <li><strong>Without Context:</strong> AI uses its general knowledge to answer</li>
+        <li><strong>With Context:</strong> AI answers based ONLY on the provided context (useful for specific documents)</li>
+    </ul>
+    
+    <h4>Example Use Cases:</h4>
+    <ul>
+        <li>General knowledge questions</li>
+        <li>Questions about a specific document or article</li>
+        <li>Explaining concepts or terminology</li>
+        <li>Getting opinions or analysis</li>
+    </ul>
+</div>
+{% endblock %}

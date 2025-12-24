@@ -1,0 +1,85 @@
+{% extends 'week_eight/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>💬 AI Chatbot</h1>
+    <p class="lead">Have a conversation with an AI assistant</p>
+</div>
+
+<div class="ai-interface">
+    <div class="input-section">
+        <form method="post" class="ai-form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
+                {{ form.message }}
+                {% if form.message.help_text %}
+                <small class="form-help">{{ form.message.help_text }}</small>
+                {% endif %}
+                {% if form.message.errors %}
+                <div class="form-errors">
+                    {% for error in form.message.errors %}
+                    <span class="error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.persona.id_for_label }}">{{ form.persona.label }}</label>
+                {{ form.persona }}
+                <small class="form-help">Choose how the AI should respond</small>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-large">
+                Send Message 💬
+            </button>
+        </form>
+    </div>
+
+    {% if ai_response %}
+    <div class="response-section">
+        <div class="response-header">
+            <h3>🤖 AI Response</h3>
+            {% if response_time %}
+            <span class="response-meta">Response time: {{ response_time }}ms</span>
+            {% endif %}
+        </div>
+        
+        {% if user_message %}
+        <div class="message user-message">
+            <div class="message-header">You said:</div>
+            <div class="message-content">{{ user_message }}</div>
+        </div>
+        {% endif %}
+        
+        <div class="message ai-message">
+            <div class="message-header">AI Response:</div>
+            <div class="message-content">{{ ai_response|linebreaks }}</div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<div class="info-box">
+    <h3>💡 How It Works</h3>
+    <ol>
+        <li><strong>User Input:</strong> Your message is validated and sanitized</li>
+        <li><strong>Prompt Building:</strong> A system prompt is created based on the persona</li>
+        <li><strong>API Call:</strong> The message is sent to OpenAI's API</li>
+        <li><strong>Response Processing:</strong> The AI response is validated and displayed</li>
+    </ol>
+    
+    <h4>Code Example:</h4>
+    <pre><code>from week_eight.ai_service import get_ai_service
+
+service = get_ai_service()
+response = service.chat(
+    message="Hello, how are you?",
+    system_prompt="You are a helpful assistant."
+)
+if response.success:
+    print(response.content)</code></pre>
+</div>
+{% endblock %}

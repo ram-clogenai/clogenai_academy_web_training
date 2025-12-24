@@ -1,0 +1,83 @@
+{% extends 'week_eight/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>✏️ Text Rewriter</h1>
+    <p class="lead">Rewrite text in different styles using AI</p>
+</div>
+
+<div class="ai-interface">
+    <div class="input-section">
+        <form method="post" class="ai-form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+                {{ form.text }}
+                {% if form.text.help_text %}
+                <small class="form-help">{{ form.text.help_text }}</small>
+                {% endif %}
+                {% if form.text.errors %}
+                <div class="form-errors">
+                    {% for error in form.text.errors %}
+                    <span class="error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.style.id_for_label }}">{{ form.style.label }}</label>
+                {{ form.style }}
+                <small class="form-help">Choose the writing style for the rewritten text</small>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-large">
+                Rewrite Text ✏️
+            </button>
+        </form>
+    </div>
+
+    {% if ai_response %}
+    <div class="response-section">
+        <div class="response-header">
+            <h3>✨ Rewritten Text</h3>
+            {% if response_time %}
+            <span class="response-meta">Generated in {{ response_time }}ms</span>
+            {% endif %}
+        </div>
+        
+        <div class="rewrite-style-badge">{{ target_style|title }} Style</div>
+        
+        <div class="comparison-view">
+            <div class="comparison-column">
+                <h4>Original</h4>
+                <div class="comparison-content original">{{ original_text|linebreaks }}</div>
+            </div>
+            <div class="comparison-column">
+                <h4>Rewritten</h4>
+                <div class="comparison-content rewritten">{{ ai_response|linebreaks }}</div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<div class="info-box">
+    <h3>💡 Available Styles</h3>
+    <ul>
+        <li><strong>Professional:</strong> Business-appropriate, clear and confident</li>
+        <li><strong>Casual:</strong> Friendly, conversational tone</li>
+        <li><strong>Formal:</strong> Academic or legal style, very proper</li>
+        <li><strong>Simple:</strong> Easy to understand, plain language</li>
+        <li><strong>Academic:</strong> Scholarly, analytical tone</li>
+    </ul>
+    
+    <h4>Try This Example:</h4>
+    <pre><code>Original: "Hey! The thing broke again, can u fix it asap? thx"
+
+Professional: "Hello, the system has encountered another 
+malfunction. Could you please address this at your 
+earliest convenience? Thank you."</code></pre>
+</div>
+{% endblock %}

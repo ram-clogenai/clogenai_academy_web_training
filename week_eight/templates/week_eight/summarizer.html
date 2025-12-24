@@ -1,0 +1,87 @@
+{% extends 'week_eight/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📝 Text Summarizer</h1>
+    <p class="lead">Get concise summaries of long text using AI</p>
+</div>
+
+<div class="ai-interface">
+    <div class="input-section">
+        <form method="post" class="ai-form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+                {{ form.text }}
+                {% if form.text.help_text %}
+                <small class="form-help">{{ form.text.help_text }}</small>
+                {% endif %}
+                {% if form.text.errors %}
+                <div class="form-errors">
+                    {% for error in form.text.errors %}
+                    <span class="error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group half">
+                    <label for="{{ form.style.id_for_label }}">{{ form.style.label }}</label>
+                    {{ form.style }}
+                </div>
+                <div class="form-group half">
+                    <label for="{{ form.max_length.id_for_label }}">{{ form.max_length.label }}</label>
+                    {{ form.max_length }}
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-large">
+                Summarize Text 📝
+            </button>
+        </form>
+    </div>
+
+    {% if ai_response %}
+    <div class="response-section">
+        <div class="response-header">
+            <h3>📋 Summary</h3>
+            {% if response_time %}
+            <span class="response-meta">Generated in {{ response_time }}ms</span>
+            {% endif %}
+        </div>
+        
+        <div class="summary-result">
+            <div class="summary-style-badge">{{ summary_style|title }} Style</div>
+            <div class="summary-content">{{ ai_response|linebreaks }}</div>
+        </div>
+        
+        {% if original_text %}
+        <details class="original-text-details">
+            <summary>View Original Text ({{ original_text|length }} characters)</summary>
+            <div class="original-text">{{ original_text|truncatechars:500 }}</div>
+        </details>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<div class="info-box">
+    <h3>💡 Summarization Styles</h3>
+    <ul>
+        <li><strong>Concise:</strong> Short, to-the-point summary capturing main ideas</li>
+        <li><strong>Detailed:</strong> Comprehensive summary preserving important details</li>
+        <li><strong>Bullet Points:</strong> Key points formatted as a list</li>
+    </ul>
+    
+    <h4>Prompt Engineering Tip:</h4>
+    <pre><code># The summarizer uses a structured prompt:
+system_prompt = """You are a professional summarizer.
+- Create clear, concise summaries
+- Capture the main points
+- Keep under {max_length} words"""
+
+user_prompt = f"Summarize this: {text}"</code></pre>
+</div>
+{% endblock %}

@@ -1,6 +1,6 @@
 # Django Training - Multi-Week Application
 
-This Django application demonstrates progressive training content for interns learning Django, covering Weeks 2-7.
+This Django application demonstrates progressive training content for interns learning Django, covering Weeks 2-8.
 
 ## Quick Start
 
@@ -36,6 +36,7 @@ This Django application demonstrates progressive training content for interns le
    - Week 5 (Auth): `http://127.0.0.1:8000/week5/`
    - Week 6 (REST API): `http://127.0.0.1:8000/api/`
    - Week 7 (React): `http://localhost:5173/` (see Week 7 setup below)
+   - Week 8 (AI Features): `http://127.0.0.1:8000/week8/`
 
 ---
 
@@ -226,6 +227,58 @@ cd react_app && npm run dev
 ```
 
 📖 **[View Week 7 Session Guide](WEEK_7_SESSION_GUIDE.md)**
+
+---
+
+### Week 8: AI Features in Web Apps ✨ NEW
+
+**Topics Covered:**
+- Introduction to AI APIs in web development
+- Setting up and configuring AI providers (OpenAI, Gemini, Anthropic)
+- Prompt engineering fundamentals
+- Building Django views for AI features
+- Input validation and safety practices
+- Secure API key management with environment variables
+- Error handling and fallback responses
+
+**Week 8 Setup:**
+```bash
+# Set your OpenAI API key
+export OPENAI_API_KEY='sk-your-api-key-here'
+
+# Install required packages
+pip install openai
+
+# Run migrations
+python manage.py makemigrations week_eight
+python manage.py migrate
+
+# Start server
+python manage.py runserver
+```
+
+**Available Routes:**
+- `/week8/` - AI Features home page
+- `/week8/chatbot/` - Conversational AI chatbot
+- `/week8/summarizer/` - Text summarization tool
+- `/week8/qa/` - Question & Answer system
+- `/week8/rewriter/` - Text rewriting in different styles
+- `/week8/playground/` - Prompt engineering playground
+- `/week8/api/status/` - Check AI service configuration
+- `/week8/api/chat/` - JSON API for chat (POST)
+- `/week8/api/summarize/` - JSON API for summarization (POST)
+
+**Key Features:**
+- ✅ AI Service wrapper for clean API integration
+- ✅ Reusable prompt templates module
+- ✅ Input validation and sanitization
+- ✅ Multiple AI features (Chat, Summarize, Q&A, Rewrite)
+- ✅ Prompt Playground for experimentation
+- ✅ Graceful error handling
+- ✅ Usage logging for debugging
+- ✅ Support for multiple AI providers
+
+📖 **[View Week 8 Session Guide](WEEK_8_SESSION_GUIDE.md)**
 
 ---
 

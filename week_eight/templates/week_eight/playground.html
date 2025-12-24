@@ -1,0 +1,123 @@
+{% extends 'week_eight/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🧪 Prompt Playground</h1>
+    <p class="lead">Experiment with custom prompts and see how they affect AI responses</p>
+</div>
+
+<div class="ai-interface">
+    <div class="input-section">
+        <form method="post" class="ai-form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.system_prompt.id_for_label }}">{{ form.system_prompt.label }}</label>
+                {{ form.system_prompt }}
+                {% if form.system_prompt.help_text %}
+                <small class="form-help">{{ form.system_prompt.help_text }}</small>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.user_prompt.id_for_label }}">{{ form.user_prompt.label }}</label>
+                {{ form.user_prompt }}
+                {% if form.user_prompt.help_text %}
+                <small class="form-help">{{ form.user_prompt.help_text }}</small>
+                {% endif %}
+                {% if form.user_prompt.errors %}
+                <div class="form-errors">
+                    {% for error in form.user_prompt.errors %}
+                    <span class="error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group half">
+                    <label for="{{ form.temperature.id_for_label }}">{{ form.temperature.label }}</label>
+                    {{ form.temperature }}
+                    <small class="form-help">{{ form.temperature.help_text }}</small>
+                </div>
+                <div class="form-group half">
+                    <label for="{{ form.max_tokens.id_for_label }}">{{ form.max_tokens.label }}</label>
+                    {{ form.max_tokens }}
+                    <small class="form-help">{{ form.max_tokens.help_text }}</small>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-large">
+                Run Prompt 🚀
+            </button>
+        </form>
+    </div>
+
+    {% if ai_response %}
+    <div class="response-section">
+        <div class="response-header">
+            <h3>🤖 AI Response</h3>
+            <div class="response-meta-group">
+                {% if response_time %}
+                <span class="response-meta">Time: {{ response_time }}ms</span>
+                {% endif %}
+                {% if tokens_used %}
+                <span class="response-meta">Tokens: {{ tokens_used }}</span>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% if system_prompt_used %}
+        <details class="prompt-details">
+            <summary>System Prompt Used</summary>
+            <pre>{{ system_prompt_used }}</pre>
+        </details>
+        {% endif %}
+        
+        {% if user_prompt_used %}
+        <details class="prompt-details">
+            <summary>User Prompt</summary>
+            <pre>{{ user_prompt_used }}</pre>
+        </details>
+        {% endif %}
+        
+        <div class="playground-response">
+            {{ ai_response|linebreaks }}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<div class="info-box">
+    <h3>💡 Prompt Engineering Tips</h3>
+    
+    <h4>System Prompt Components:</h4>
+    <ul>
+        <li><strong>Role:</strong> "You are a [expert/assistant/writer]..."</li>
+        <li><strong>Instructions:</strong> Clear directions on what to do</li>
+        <li><strong>Constraints:</strong> Rules to follow (length, format, etc.)</li>
+        <li><strong>Tone:</strong> How to communicate (formal, friendly, etc.)</li>
+    </ul>
+    
+    <h4>Temperature Settings:</h4>
+    <ul>
+        <li><strong>0.0-0.3:</strong> More focused, deterministic responses</li>
+        <li><strong>0.4-0.7:</strong> Balanced creativity and coherence</li>
+        <li><strong>0.8-1.5:</strong> More creative, varied responses</li>
+        <li><strong>1.5-2.0:</strong> Very creative, may be less coherent</li>
+    </ul>
+    
+    <h4>Example System Prompts:</h4>
+    <pre><code># Code Explainer
+"You are a patient programming tutor. Explain code 
+clearly for beginners. Use analogies and examples."
+
+# Creative Writer
+"You are a creative fiction writer. Write engaging, 
+vivid prose. Use sensory details and dialogue."
+
+# Data Analyst
+"You are a data analyst. Provide insights based on 
+data. Use bullet points and be precise."</code></pre>
+</div>
+{% endblock %}

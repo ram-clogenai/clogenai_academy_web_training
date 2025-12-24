@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'week_four',
     'week_five',
     'week_six',
+    'week_eight',  # Week 8: AI Features
     # Django REST Framework
     'rest_framework',
     'rest_framework.authtoken',
