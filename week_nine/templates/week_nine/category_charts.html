@@ -1,0 +1,262 @@
+{% extends 'week_nine/base.html' %}
+
+{% block title %}Category Analytics - Week 9{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-header">
+        <h1>📦 Category Analytics</h1>
+        <p class="lead">Item distribution and inventory analysis by category</p>
+        <div class="header-actions">
+            <a href="{% url 'week_nine:export_csv' 'categories' %}" class="btn btn-secondary">📥 Export CSV</a>
+            <a href="{% url 'week_nine:api_category_distribution' %}" class="btn btn-outline" target="_blank">🔌 API</a>
+        </div>
+    </header>
+
+    <!-- Summary Stats -->
+    <section class="stats-section">
+        <div class="stat-card">
+            <div class="stat-value">{{ summary.total_categories }}</div>
+            <div class="stat-label">Categories</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ summary.total_items }}</div>
+            <div class="stat-label">Total Items</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ summary.active_items }}</div>
+            <div class="stat-label">Active Items</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">${{ summary.total_inventory_value|floatformat:2 }}</div>
+            <div class="stat-label">Inventory Value</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">${{ summary.avg_price|floatformat:2 }}</div>
+            <div class="stat-label">Avg Price</div>
+        </div>
+    </section>
+
+    <!-- Charts Row -->
+    <div class="charts-row">
+        <!-- Category Distribution Pie -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>🥧 Items by Category</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="categoryPieChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Category Bar Chart -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>📊 Category Item Counts</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="categoryBarChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="charts-row">
+        <!-- Item Status -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>✅ Item Status</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="itemStatusChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Price Ranges -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>💵 Price Distribution</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="priceRangeChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <!-- Monthly Items Created -->
+    <section class="chart-card full-width">
+        <div class="chart-header">
+            <h3>📈 Items Created Over Time</h3>
+        </div>
+        <div class="chart-container-wide">
+            <canvas id="monthlyItemsChart"></canvas>
+        </div>
+    </section>
+
+    <!-- ORM Examples -->
+    <section class="card code-example">
+        <h3>💻 Django ORM Queries Used</h3>
+        <pre><code class="python"># Category Distribution with computed fields
+Category.objects.annotate(
+    item_count=Count('items'),
+    total_quantity=Coalesce(Sum('items__quantity'), 0),
+    total_value=Coalesce(
+        Sum(F('items__price') * F('items__quantity')),
+        Decimal('0')
+    ),
+    avg_price=Coalesce(Avg('items__price'), Decimal('0'))
+).values('id', 'name', 'color', 'item_count', 'total_quantity', 'total_value', 'avg_price')
+
+# Item Status using Case/When
+Item.objects.aggregate(
+    active_count=Count(
+        Case(When(is_active=True, then=1), output_field=IntegerField())
+    ),
+    inactive_count=Count(
+        Case(When(is_active=False, then=1), output_field=IntegerField())
+    )
+)
+
+# Price Range Distribution
+Item.objects.aggregate(
+    budget=Count(Case(When(price__lt=50, then=1))),
+    mid_range=Count(Case(When(price__gte=50, price__lt=200, then=1))),
+    premium=Count(Case(When(price__gte=200, price__lt=500, then=1))),
+    luxury=Count(Case(When(price__gte=500, then=1)))
+)</code></pre>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const categoryDist = JSON.parse('{{ category_distribution|escapejs }}');
+const monthlyItems = JSON.parse('{{ monthly_items|escapejs }}');
+const itemStatus = {{ item_status|safe }};
+const priceRanges = {{ price_ranges|safe }};
+
+const colors = [
+    '#3498db', '#e74c3c', '#2ecc71', '#f39c12', '#9b59b6',
+    '#1abc9c', '#e67e22', '#34495e', '#16a085', '#c0392b'
+];
+
+// Category Pie Chart
+if (categoryDist.length > 0) {
+    new Chart(document.getElementById('categoryPieChart'), {
+        type: 'pie',
+        data: {
+            labels: categoryDist.map(d => d.name),
+            datasets: [{
+                data: categoryDist.map(d => d.item_count),
+                backgroundColor: categoryDist.map(d => d.color || colors[categoryDist.indexOf(d) % colors.length])
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'right' }
+            }
+        }
+    });
+} else {
+    document.getElementById('categoryPieChart').parentElement.innerHTML = '<p class="no-data">No data available</p>';
+}
+
+// Category Bar Chart
+if (categoryDist.length > 0) {
+    new Chart(document.getElementById('categoryBarChart'), {
+        type: 'bar',
+        data: {
+            labels: categoryDist.map(d => d.name),
+            datasets: [{
+                label: 'Items',
+                data: categoryDist.map(d => d.item_count),
+                backgroundColor: categoryDist.map(d => d.color || '#3498db')
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            plugins: { legend: { display: false } }
+        }
+    });
+} else {
+    document.getElementById('categoryBarChart').parentElement.innerHTML = '<p class="no-data">No data available</p>';
+}
+
+// Item Status Chart
+if (itemStatus.total_count > 0) {
+    new Chart(document.getElementById('itemStatusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Active', 'Inactive'],
+            datasets: [{
+                data: [itemStatus.active_count, itemStatus.inactive_count],
+                backgroundColor: ['#2ecc71', '#e74c3c']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+} else {
+    document.getElementById('itemStatusChart').parentElement.innerHTML = '<p class="no-data">No data available</p>';
+}
+
+// Price Range Chart
+const priceData = [priceRanges.budget, priceRanges.mid_range, priceRanges.premium, priceRanges.luxury];
+if (priceData.some(d => d > 0)) {
+    new Chart(document.getElementById('priceRangeChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Budget (<$50)', 'Mid ($50-200)', 'Premium ($200-500)', 'Luxury (>$500)'],
+            datasets: [{
+                label: 'Items',
+                data: priceData,
+                backgroundColor: ['#3498db', '#2ecc71', '#f39c12', '#9b59b6']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+} else {
+    document.getElementById('priceRangeChart').parentElement.innerHTML = '<p class="no-data">No data available</p>';
+}
+
+// Monthly Items Chart
+if (monthlyItems.length > 0) {
+    new Chart(document.getElementById('monthlyItemsChart'), {
+        type: 'line',
+        data: {
+            labels: monthlyItems.map(d => d.month),
+            datasets: [{
+                label: 'Items Created',
+                data: monthlyItems.map(d => d.count),
+                borderColor: '#3498db',
+                backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top' } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+} else {
+    document.getElementById('monthlyItemsChart').parentElement.innerHTML = '<p class="no-data">No data available</p>';
+}
+</script>
+{% endblock %}

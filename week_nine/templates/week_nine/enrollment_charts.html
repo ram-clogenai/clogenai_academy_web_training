@@ -1,0 +1,206 @@
+{% extends 'week_nine/base.html' %}
+
+{% block title %}Enrollment Analytics - Week 9{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-header">
+        <h1>🎓 Enrollment Analytics</h1>
+        <p class="lead">Student and course enrollment statistics from Week 3 models</p>
+        <div class="header-actions">
+            <a href="{% url 'week_nine:api_enrollment_summary' %}" class="btn btn-outline" target="_blank">🔌 API</a>
+        </div>
+    </header>
+
+    <!-- Summary Stats -->
+    <section class="stats-section">
+        <div class="stat-card">
+            <div class="stat-value">{{ summary.total_students }}</div>
+            <div class="stat-label">Total Students</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ summary.total_courses }}</div>
+            <div class="stat-label">Total Courses</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ summary.total_enrollments }}</div>
+            <div class="stat-label">Total Enrollments</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ summary.avg_students_per_course|floatformat:1 }}</div>
+            <div class="stat-label">Avg Students/Course</div>
+        </div>
+    </section>
+
+    <!-- Charts Row -->
+    <div class="charts-row">
+        <!-- Enrollment by Course -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>📚 Enrollment by Course</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="enrollmentByCourseChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Student Age Distribution -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>👥 Student Age Distribution</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="ageDistributionChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <!-- Monthly Enrollments -->
+    <section class="chart-card full-width">
+        <div class="chart-header">
+            <h3>📈 Monthly Enrollments Trend</h3>
+        </div>
+        <div class="chart-container-wide">
+            <canvas id="monthlyEnrollmentsChart"></canvas>
+        </div>
+    </section>
+
+    <!-- Info Box -->
+    <section class="card info-card">
+        <h3>ℹ️ About This Data</h3>
+        <p>This analytics page demonstrates how to perform aggregations on existing models from previous weeks. 
+           The Student, Course, and Enrollment models are from Week 3 (Models & Database).</p>
+        <p>This shows how analytics can be built on top of any existing data structures in your application.</p>
+    </section>
+
+    <!-- ORM Examples -->
+    <section class="card code-example">
+        <h3>💻 Django ORM Queries Used</h3>
+        <pre><code class="python"># Enrollment Summary
+{
+    'total_students': Student.objects.count(),
+    'total_courses': Course.objects.count(),
+    'total_enrollments': Enrollment.objects.count(),
+    'avg_students_per_course': Course.objects.annotate(
+        student_count=Count('enrollment')
+    ).aggregate(avg=Coalesce(Avg('student_count'), Decimal('0')))['avg'],
+}
+
+# Enrollment by Course
+Course.objects.annotate(
+    enrollment_count=Count('enrollment')
+).values('id', 'title', 'enrollment_count').order_by('-enrollment_count')
+
+# Monthly Enrollments - using date field
+Enrollment.objects.filter(
+    enrolled_on__gte=start_date
+).annotate(
+    month=TruncMonth('enrolled_on')
+).values('month').annotate(
+    count=Count('id')
+).order_by('month')
+
+# Student Age Distribution with Case/When
+Student.objects.aggregate(
+    under_20=Count(Case(When(age__lt=20, then=1))),
+    age_20_25=Count(Case(When(age__gte=20, age__lte=25, then=1))),
+    age_26_30=Count(Case(When(age__gte=26, age__lte=30, then=1))),
+    over_30=Count(Case(When(age__gt=30, then=1))),
+    unknown=Count(Case(When(age__isnull=True, then=1)))
+)</code></pre>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const enrollmentByCourse = JSON.parse('{{ enrollment_by_course|escapejs }}');
+const monthlyEnrollments = JSON.parse('{{ monthly_enrollments|escapejs }}');
+const ageDistribution = {{ age_distribution|safe }};
+
+const colors = [
+    '#3498db', '#e74c3c', '#2ecc71', '#f39c12', '#9b59b6',
+    '#1abc9c', '#e67e22', '#34495e', '#16a085', '#c0392b'
+];
+
+// Enrollment by Course - Horizontal Bar
+if (enrollmentByCourse.length > 0) {
+    new Chart(document.getElementById('enrollmentByCourseChart'), {
+        type: 'bar',
+        data: {
+            labels: enrollmentByCourse.map(d => d.title),
+            datasets: [{
+                label: 'Enrollments',
+                data: enrollmentByCourse.map(d => d.enrollment_count),
+                backgroundColor: enrollmentByCourse.map((_, i) => colors[i % colors.length])
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            plugins: { legend: { display: false } },
+            scales: { x: { beginAtZero: true } }
+        }
+    });
+} else {
+    document.getElementById('enrollmentByCourseChart').parentElement.innerHTML = '<p class="no-data">No enrollment data available</p>';
+}
+
+// Age Distribution - Pie Chart
+const ageData = [
+    ageDistribution.under_20,
+    ageDistribution.age_20_25,
+    ageDistribution.age_26_30,
+    ageDistribution.over_30,
+    ageDistribution.unknown
+];
+if (ageData.some(d => d > 0)) {
+    new Chart(document.getElementById('ageDistributionChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Under 20', '20-25', '26-30', 'Over 30', 'Unknown'],
+            datasets: [{
+                data: ageData,
+                backgroundColor: ['#3498db', '#2ecc71', '#f39c12', '#e74c3c', '#95a5a6']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'right' }
+            }
+        }
+    });
+} else {
+    document.getElementById('ageDistributionChart').parentElement.innerHTML = '<p class="no-data">No age data available</p>';
+}
+
+// Monthly Enrollments - Line Chart
+if (monthlyEnrollments.length > 0) {
+    new Chart(document.getElementById('monthlyEnrollmentsChart'), {
+        type: 'line',
+        data: {
+            labels: monthlyEnrollments.map(d => d.month),
+            datasets: [{
+                label: 'Enrollments',
+                data: monthlyEnrollments.map(d => d.count),
+                borderColor: '#9b59b6',
+                backgroundColor: 'rgba(155, 89, 182, 0.1)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top' } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+} else {
+    document.getElementById('monthlyEnrollmentsChart').parentElement.innerHTML = '<p class="no-data">No enrollment data available</p>';
+}
+</script>
+{% endblock %}

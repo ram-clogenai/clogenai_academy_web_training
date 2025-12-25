@@ -1,6 +1,6 @@
 # Django Training - Multi-Week Application
 
-This Django application demonstrates progressive training content for interns learning Django, covering Weeks 2-8.
+This Django application demonstrates progressive training content for interns learning Django, covering Weeks 2-9.
 
 ## Quick Start
 
@@ -37,6 +37,7 @@ This Django application demonstrates progressive training content for interns le
    - Week 6 (REST API): `http://127.0.0.1:8000/api/`
    - Week 7 (React): `http://localhost:5173/` (see Week 7 setup below)
    - Week 8 (AI Features): `http://127.0.0.1:8000/week8/`
+   - Week 9 (Data Visualization): `http://127.0.0.1:8000/week9/`
 
 ---
 
@@ -279,6 +280,66 @@ python manage.py runserver
 - ✅ Support for multiple AI providers
 
 📖 **[View Week 8 Session Guide](WEEK_8_SESSION_GUIDE.md)**
+
+---
+
+### Week 9: Data Visualization & Reports ✨ NEW
+
+**Topics Covered:**
+- Django ORM aggregations (annotate, aggregate, values)
+- Date-based grouping (TruncDay, TruncMonth, TruncYear)
+- Conditional aggregations (Case, When)
+- Building REST API analytics endpoints
+- Chart.js integration for data visualization
+- Creating responsive dashboards with KPI cards
+- CSV and JSON data export functionality
+
+**Week 9 Setup:**
+```bash
+# Run migrations for Week 9 models
+python manage.py makemigrations week_nine
+python manage.py migrate
+
+# Generate sample data for charts
+python manage.py generate_week9_data
+
+# Start server
+python manage.py runserver
+```
+
+**Available Routes:**
+- `/week9/` - Data Visualization home page
+- `/week9/dashboard/` - Main analytics dashboard with KPIs
+- `/week9/charts/activity/` - Activity analytics (daily, monthly, hourly)
+- `/week9/charts/categories/` - Category distribution charts
+- `/week9/charts/sales/` - Sales trends and top products
+- `/week9/charts/enrollments/` - Student enrollment analytics
+- `/week9/export/csv/<report_type>/` - Download data as CSV
+- `/week9/export/json/<report_type>/` - Download data as JSON
+
+**Available API Endpoints:**
+- `/week9/api/` - API root listing all analytics endpoints
+- `/week9/api/reports/dashboard/` - Dashboard KPIs (JSON)
+- `/week9/api/reports/activity/summary/` - Activity summary
+- `/week9/api/reports/activity/daily/?days=30` - Daily activity
+- `/week9/api/reports/activity/monthly/?months=12` - Monthly activity
+- `/week9/api/reports/categories/` - Category distribution
+- `/week9/api/reports/sales/summary/` - Sales summary
+- `/week9/api/reports/sales/daily/` - Daily sales trend
+- `/week9/api/reports/sales/by-category/` - Sales by category
+- `/week9/api/reports/enrollments/summary/` - Enrollment stats
+
+**Key Features:**
+- ✅ Django ORM aggregation functions (Count, Sum, Avg, Max, Min)
+- ✅ Date-based analytics with TruncDay/Month/Year
+- ✅ Chart.js integration (line, bar, pie, doughnut, polar charts)
+- ✅ Interactive dashboard with KPI cards
+- ✅ REST API endpoints for analytics data
+- ✅ CSV and JSON export functionality
+- ✅ Responsive design for mobile/desktop
+- ✅ Sample data generation command
+
+📖 **[View Week 9 Session Guide](WEEK_9_SESSION_GUIDE.md)**
 
 ---
 

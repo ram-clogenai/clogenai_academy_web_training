@@ -1,0 +1,283 @@
+{% extends 'week_nine/base.html' %}
+
+{% block title %}Dashboard - Week 9{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-header">
+        <h1>📊 Analytics Dashboard</h1>
+        <p class="lead">Overview of all key metrics and visualizations</p>
+        <div class="header-actions">
+            <a href="{% url 'week_nine:export_json' 'dashboard' %}" class="btn btn-secondary">📥 Export JSON</a>
+        </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-section">
+        <h2>📈 Key Performance Indicators</h2>
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon">📊</div>
+                <div class="kpi-content">
+                    <h3>Total Activities</h3>
+                    <p class="kpi-value">{{ kpis.activity.total }}</p>
+                    <span class="kpi-label">Today: {{ kpis.activity.today }}</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">💰</div>
+                <div class="kpi-content">
+                    <h3>Total Revenue</h3>
+                    <p class="kpi-value">${{ kpis.sales.total_revenue|floatformat:2 }}</p>
+                    <span class="kpi-label">{{ kpis.sales.total_sales }} transactions</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">📦</div>
+                <div class="kpi-content">
+                    <h3>Total Items</h3>
+                    <p class="kpi-value">{{ kpis.inventory.total_items }}</p>
+                    <span class="kpi-label">{{ kpis.inventory.total_categories }} categories</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">🎓</div>
+                <div class="kpi-content">
+                    <h3>Enrollments</h3>
+                    <p class="kpi-value">{{ kpis.enrollments.total_enrollments }}</p>
+                    <span class="kpi-label">{{ kpis.enrollments.total_students }} students</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charts Row 1 -->
+    <div class="charts-row">
+        <!-- Daily Activity Line Chart -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>📈 Daily Activity (Last 30 Days)</h3>
+                <a href="{% url 'week_nine:activity_charts' %}" class="btn-link">View Details →</a>
+            </div>
+            <div class="chart-container">
+                <canvas id="dailyActivityChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Activity by Type Pie Chart -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>🥧 Activity Distribution</h3>
+                <a href="{% url 'week_nine:export_csv' 'activity' %}" class="btn-link">📥 CSV</a>
+            </div>
+            <div class="chart-container">
+                <canvas id="activityByTypeChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="charts-row">
+        <!-- Category Distribution Bar Chart -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>📦 Items by Category</h3>
+                <a href="{% url 'week_nine:category_charts' %}" class="btn-link">View Details →</a>
+            </div>
+            <div class="chart-container">
+                <canvas id="categoryDistChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Sales by Category Doughnut Chart -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>💰 Sales by Category</h3>
+                <a href="{% url 'week_nine:sales_charts' %}" class="btn-link">View Details →</a>
+            </div>
+            <div class="chart-container">
+                <canvas id="salesByCategoryChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <!-- Monthly Sales Trend -->
+    <section class="chart-card full-width">
+        <div class="chart-header">
+            <h3>📈 Monthly Sales Trend</h3>
+            <a href="{% url 'week_nine:export_csv' 'sales' %}" class="btn-link">📥 Export CSV</a>
+        </div>
+        <div class="chart-container-wide">
+            <canvas id="monthlySalesChart"></canvas>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Parse data from Django context
+const dailyActivity = JSON.parse('{{ daily_activity|escapejs }}');
+const activityByType = JSON.parse('{{ activity_by_type|escapejs }}');
+const categoryDist = JSON.parse('{{ category_distribution|escapejs }}');
+const salesByCategory = JSON.parse('{{ sales_by_category|escapejs }}');
+const monthlySales = JSON.parse('{{ monthly_sales|escapejs }}');
+
+// Color palette
+const colors = [
+    '#3498db', '#e74c3c', '#2ecc71', '#f39c12', '#9b59b6',
+    '#1abc9c', '#e67e22', '#34495e', '#16a085', '#c0392b'
+];
+
+// 1. Daily Activity Line Chart
+if (dailyActivity.length > 0) {
+    new Chart(document.getElementById('dailyActivityChart'), {
+        type: 'line',
+        data: {
+            labels: dailyActivity.map(d => d.date),
+            datasets: [{
+                label: 'Activities',
+                data: dailyActivity.map(d => d.count),
+                borderColor: '#3498db',
+                backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: {
+                    grid: { display: false }
+                },
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+} else {
+    document.getElementById('dailyActivityChart').parentElement.innerHTML = '<p class="no-data">No activity data available</p>';
+}
+
+// 2. Activity by Type Pie Chart
+if (activityByType.length > 0) {
+    new Chart(document.getElementById('activityByTypeChart'), {
+        type: 'pie',
+        data: {
+            labels: activityByType.map(d => d.action_type),
+            datasets: [{
+                data: activityByType.map(d => d.count),
+                backgroundColor: colors.slice(0, activityByType.length)
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'right'
+                }
+            }
+        }
+    });
+} else {
+    document.getElementById('activityByTypeChart').parentElement.innerHTML = '<p class="no-data">No activity data available</p>';
+}
+
+// 3. Category Distribution Bar Chart
+if (categoryDist.length > 0) {
+    new Chart(document.getElementById('categoryDistChart'), {
+        type: 'bar',
+        data: {
+            labels: categoryDist.map(d => d.name),
+            datasets: [{
+                label: 'Item Count',
+                data: categoryDist.map(d => d.item_count),
+                backgroundColor: categoryDist.map(d => d.color || '#3498db')
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+} else {
+    document.getElementById('categoryDistChart').parentElement.innerHTML = '<p class="no-data">No category data available</p>';
+}
+
+// 4. Sales by Category Doughnut Chart
+if (salesByCategory.length > 0) {
+    new Chart(document.getElementById('salesByCategoryChart'), {
+        type: 'doughnut',
+        data: {
+            labels: salesByCategory.map(d => d.item__category__name),
+            datasets: [{
+                data: salesByCategory.map(d => d.total_revenue),
+                backgroundColor: salesByCategory.map(d => d.item__category__color || colors[salesByCategory.indexOf(d) % colors.length])
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'right'
+                }
+            }
+        }
+    });
+} else {
+    document.getElementById('salesByCategoryChart').parentElement.innerHTML = '<p class="no-data">No sales data available</p>';
+}
+
+// 5. Monthly Sales Line Chart
+if (monthlySales.length > 0) {
+    new Chart(document.getElementById('monthlySalesChart'), {
+        type: 'line',
+        data: {
+            labels: monthlySales.map(d => d.month),
+            datasets: [{
+                label: 'Revenue ($)',
+                data: monthlySales.map(d => d.total_revenue),
+                borderColor: '#2ecc71',
+                backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'top' }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '$' + value.toLocaleString();
+                        }
+                    }
+                }
+            }
+        }
+    });
+} else {
+    document.getElementById('monthlySalesChart').parentElement.innerHTML = '<p class="no-data">No sales data available</p>';
+}
+</script>
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends 'week_nine/base.html' %}
+
+{% block title %}Week 9: Data Visualization & Reports - Home{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-header">
+        <h1>📊 Week 9: Data Visualization & Reports</h1>
+        <p class="lead">Learn how to turn raw backend data into visual insights using Django ORM aggregations and Chart.js</p>
+    </header>
+
+    <!-- Learning Objectives -->
+    <section class="card">
+        <h2>🎯 Learning Objectives</h2>
+        <div class="objectives-grid">
+            <div class="objective-item">
+                <span class="icon">📈</span>
+                <h3>Django ORM Aggregations</h3>
+                <p>Master <code>annotate()</code>, <code>aggregate()</code>, and <code>values()</code> for computing statistics</p>
+            </div>
+            <div class="objective-item">
+                <span class="icon">📅</span>
+                <h3>Date-Based Analytics</h3>
+                <p>Use <code>TruncDay</code>, <code>TruncMonth</code>, <code>TruncYear</code> for time-series data</p>
+            </div>
+            <div class="objective-item">
+                <span class="icon">🔌</span>
+                <h3>Analytics APIs</h3>
+                <p>Build REST endpoints that return formatted reporting data</p>
+            </div>
+            <div class="objective-item">
+                <span class="icon">📊</span>
+                <h3>Chart.js Integration</h3>
+                <p>Render bar, line, pie, and doughnut charts from API responses</p>
+            </div>
+            <div class="objective-item">
+                <span class="icon">🎨</span>
+                <h3>Dashboard Design</h3>
+                <p>Build responsive reporting pages with KPI cards and multiple charts</p>
+            </div>
+            <div class="objective-item">
+                <span class="icon">📥</span>
+                <h3>Data Export</h3>
+                <p>Generate CSV and JSON exports for reporting data</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="card">
+        <h2>🚀 Quick Links</h2>
+        <div class="quick-links-grid">
+            <a href="{% url 'week_nine:dashboard' %}" class="quick-link-card">
+                <span class="quick-icon">📊</span>
+                <h3>Dashboard</h3>
+                <p>View all KPIs and charts in one place</p>
+            </a>
+            <a href="{% url 'week_nine:activity_charts' %}" class="quick-link-card">
+                <span class="quick-icon">📈</span>
+                <h3>Activity Charts</h3>
+                <p>Daily, monthly, and hourly activity patterns</p>
+            </a>
+            <a href="{% url 'week_nine:category_charts' %}" class="quick-link-card">
+                <span class="quick-icon">📦</span>
+                <h3>Category Charts</h3>
+                <p>Item distribution and price analytics</p>
+            </a>
+            <a href="{% url 'week_nine:sales_charts' %}" class="quick-link-card">
+                <span class="quick-icon">💰</span>
+                <h3>Sales Charts</h3>
+                <p>Revenue trends and top products</p>
+            </a>
+            <a href="{% url 'week_nine:enrollment_charts' %}" class="quick-link-card">
+                <span class="quick-icon">🎓</span>
+                <h3>Enrollment Charts</h3>
+                <p>Student and course analytics</p>
+            </a>
+            <a href="{% url 'week_nine:api_root' %}" class="quick-link-card" target="_blank">
+                <span class="quick-icon">🔌</span>
+                <h3>API Endpoints</h3>
+                <p>Browse available analytics APIs</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Key Concepts -->
+    <section class="card">
+        <h2>📚 Key Concepts Covered</h2>
+        
+        <div class="concept-section">
+            <h3>1. Django ORM Aggregations</h3>
+            <pre><code class="python"># Count, Sum, Avg, Max, Min
+from django.db.models import Count, Sum, Avg
+
+# aggregate() - returns single dict
+Student.objects.aggregate(
+    total=Count('id'),
+    avg_age=Avg('age')
+)
+
+# annotate() - adds computed columns
+Course.objects.annotate(
+    enrollment_count=Count('enrollment')
+).values('title', 'enrollment_count')</code></pre>
+        </div>
+
+        <div class="concept-section">
+            <h3>2. Date-Based Grouping</h3>
+            <pre><code class="python">from django.db.models.functions import TruncMonth, TruncDay
+
+# Monthly activity counts
+ActivityLog.objects.annotate(
+    month=TruncMonth('created_at')
+).values('month').annotate(
+    count=Count('id')
+).order_by('month')</code></pre>
+        </div>
+
+        <div class="concept-section">
+            <h3>3. Analytics API Endpoints</h3>
+            <pre><code class="python">class DailySalesView(APIView):
+    def get(self, request):
+        days = request.query_params.get('days', 30)
+        data = get_daily_sales(int(days))
+        return Response(list(data))</code></pre>
+        </div>
+
+        <div class="concept-section">
+            <h3>4. Chart.js Integration</h3>
+            <pre><code class="javascript">// Fetch data and render chart
+const ctx = document.getElementById('myChart');
+const data = JSON.parse('{{ chart_data|safe }}');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: data.map(d => d.name),
+        datasets: [{
+            label: 'Count',
+            data: data.map(d => d.count)
+        }]
+    }
+});</code></pre>
+        </div>
+    </section>
+
+    <!-- Demo Data Info -->
+    <section class="card info-card">
+        <h2>💡 Demo Data</h2>
+        <p>To see the charts in action, you'll need to populate the database with sample data. Run:</p>
+        <pre><code class="bash">python manage.py generate_week9_data</code></pre>
+        <p>This will create sample activity logs, categories, items, and sales records for demonstration.</p>
+    </section>
+</div>
+{% endblock %}

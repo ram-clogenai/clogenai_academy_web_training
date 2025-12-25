@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Week 9: Data Visualization{% endblock %}</title>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- Base CSS -->
+    <link rel="stylesheet" href="{% static 'week_nine/css/style.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'week_nine:home' %}" class="nav-brand">
+                📊 Week 9: Data Visualization
+            </a>
+            <ul class="nav-links">
+                <li><a href="{% url 'week_nine:home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>Home</a></li>
+                <li><a href="{% url 'week_nine:dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}class="active"{% endif %}>Dashboard</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Charts ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{% url 'week_nine:activity_charts' %}">Activity Analytics</a></li>
+                        <li><a href="{% url 'week_nine:category_charts' %}">Category Analytics</a></li>
+                        <li><a href="{% url 'week_nine:sales_charts' %}">Sales Analytics</a></li>
+                        <li><a href="{% url 'week_nine:enrollment_charts' %}">Enrollment Analytics</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Export ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{% url 'week_nine:export_csv' 'activity' %}">📄 Activity CSV</a></li>
+                        <li><a href="{% url 'week_nine:export_csv' 'categories' %}">📄 Categories CSV</a></li>
+                        <li><a href="{% url 'week_nine:export_csv' 'sales' %}">📄 Sales CSV</a></li>
+                        <li><a href="{% url 'week_nine:export_json' 'dashboard' %}">📋 Dashboard JSON</a></li>
+                    </ul>
+                </li>
+                <li><a href="{% url 'week_nine:api_root' %}" target="_blank">API</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Django Training - Week 9: Data Visualization & Reports</p>
+            <p>
+                <a href="{% url 'week_nine:api_root' %}">API Documentation</a> |
+                <a href="https://www.chartjs.org/docs/latest/" target="_blank">Chart.js Docs</a>
+            </p>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

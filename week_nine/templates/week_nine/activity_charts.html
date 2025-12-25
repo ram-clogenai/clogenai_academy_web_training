@@ -1,0 +1,259 @@
+{% extends 'week_nine/base.html' %}
+
+{% block title %}Activity Analytics - Week 9{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-header">
+        <h1>📈 Activity Analytics</h1>
+        <p class="lead">User activity patterns and trends analysis</p>
+        <div class="header-actions">
+            <a href="{% url 'week_nine:export_csv' 'activity' %}" class="btn btn-secondary">📥 Export CSV</a>
+            <a href="{% url 'week_nine:api_activity_summary' %}" class="btn btn-outline" target="_blank">🔌 API</a>
+        </div>
+    </header>
+
+    <!-- Summary Stats -->
+    <section class="stats-section">
+        <div class="stat-card">
+            <div class="stat-value">{{ summary.total_activities }}</div>
+            <div class="stat-label">Total Activities</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ summary.unique_users }}</div>
+            <div class="stat-label">Unique Users</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ summary.unique_action_types }}</div>
+            <div class="stat-label">Action Types</div>
+        </div>
+    </section>
+
+    <!-- Charts Row -->
+    <div class="charts-row">
+        <!-- Activity by Type -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>🥧 Activity by Type</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="activityByTypeChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Daily Activity -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>📈 Daily Activity (30 Days)</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="dailyActivityChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="charts-row">
+        <!-- Monthly Activity -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>📅 Monthly Activity (12 Months)</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="monthlyActivityChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Hourly Patterns -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h3>⏰ Activity by Hour of Day</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="hourlyActivityChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <!-- Top Users Table -->
+    <section class="card">
+        <h3>🏆 Top Active Users</h3>
+        {% if top_users %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Username</th>
+                    <th>Activity Count</th>
+                    <th>Unique Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in top_users %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ user.user__username }}</td>
+                    <td>{{ user.activity_count }}</td>
+                    <td>{{ user.unique_actions }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-data">No user activity data available</p>
+        {% endif %}
+    </section>
+
+    <!-- ORM Examples -->
+    <section class="card code-example">
+        <h3>💻 Django ORM Queries Used</h3>
+        <pre><code class="python"># Activity Summary - aggregate()
+ActivityLog.objects.aggregate(
+    total_activities=Count('id'),
+    unique_users=Count('user', distinct=True),
+    unique_action_types=Count('action_type', distinct=True),
+)
+
+# Activity by Type - values() + annotate()
+ActivityLog.objects.values('action_type').annotate(
+    count=Count('id')
+).order_by('-count')
+
+# Daily Activity - TruncDay
+ActivityLog.objects.filter(
+    created_at__gte=start_date
+).annotate(
+    date=TruncDay('created_at')
+).values('date').annotate(
+    count=Count('id')
+).order_by('date')
+
+# Hourly Patterns - ExtractHour
+ActivityLog.objects.annotate(
+    hour=ExtractHour('created_at')
+).values('hour').annotate(
+    count=Count('id')
+).order_by('hour')</code></pre>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const activityByType = JSON.parse('{{ activity_by_type|escapejs }}');
+const dailyActivity = JSON.parse('{{ daily_activity|escapejs }}');
+const monthlyActivity = JSON.parse('{{ monthly_activity|escapejs }}');
+const hourlyActivity = JSON.parse('{{ hourly_activity|escapejs }}');
+
+const colors = [
+    '#3498db', '#e74c3c', '#2ecc71', '#f39c12', '#9b59b6',
+    '#1abc9c', '#e67e22', '#34495e', '#16a085', '#c0392b'
+];
+
+// Activity by Type - Doughnut Chart
+if (activityByType.length > 0) {
+    new Chart(document.getElementById('activityByTypeChart'), {
+        type: 'doughnut',
+        data: {
+            labels: activityByType.map(d => d.action_type),
+            datasets: [{
+                data: activityByType.map(d => d.count),
+                backgroundColor: colors.slice(0, activityByType.length)
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'right' }
+            }
+        }
+    });
+} else {
+    document.getElementById('activityByTypeChart').parentElement.innerHTML = '<p class="no-data">No data available</p>';
+}
+
+// Daily Activity - Line Chart
+if (dailyActivity.length > 0) {
+    new Chart(document.getElementById('dailyActivityChart'), {
+        type: 'line',
+        data: {
+            labels: dailyActivity.map(d => d.date),
+            datasets: [{
+                label: 'Activities',
+                data: dailyActivity.map(d => d.count),
+                borderColor: '#3498db',
+                backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true }
+            }
+        }
+    });
+} else {
+    document.getElementById('dailyActivityChart').parentElement.innerHTML = '<p class="no-data">No data available</p>';
+}
+
+// Monthly Activity - Bar Chart
+if (monthlyActivity.length > 0) {
+    new Chart(document.getElementById('monthlyActivityChart'), {
+        type: 'bar',
+        data: {
+            labels: monthlyActivity.map(d => d.month),
+            datasets: [{
+                label: 'Activities',
+                data: monthlyActivity.map(d => d.count),
+                backgroundColor: '#2ecc71'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+} else {
+    document.getElementById('monthlyActivityChart').parentElement.innerHTML = '<p class="no-data">No data available</p>';
+}
+
+// Hourly Activity - Polar Area Chart
+if (hourlyActivity.length > 0) {
+    // Fill in missing hours with 0
+    const hourlyData = Array(24).fill(0);
+    hourlyActivity.forEach(d => { hourlyData[d.hour] = d.count; });
+    
+    new Chart(document.getElementById('hourlyActivityChart'), {
+        type: 'polarArea',
+        data: {
+            labels: Array.from({length: 24}, (_, i) => `${i}:00`),
+            datasets: [{
+                data: hourlyData,
+                backgroundColor: hourlyData.map((_, i) => 
+                    `hsla(${(i * 15) % 360}, 70%, 60%, 0.7)`
+                )
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+} else {
+    document.getElementById('hourlyActivityChart').parentElement.innerHTML = '<p class="no-data">No data available</p>';
+}
+</script>
+{% endblock %}
