@@ -1,0 +1,202 @@
+{% extends 'week_ten/base.html' %}
+
+{% block title %}Debugging Lab - Week 10{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-bug text-danger"></i> Debugging Lab</h1>
+    <p class="lead text-muted">
+        Practice identifying and fixing common Django errors
+    </p>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Debugging Exercises -->
+        <div class="card mb-4">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Debugging Exercises</h5>
+            </div>
+            <div class="card-body">
+                <p>The <code>week_ten/debugging_exercises.py</code> file contains intentional bugs for you to fix.</p>
+                
+                <div class="accordion" id="debugExercises">
+                    <!-- Exercise 1 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ex1">
+                                🐛 Exercise 1: Template Variable KeyError
+                            </button>
+                        </h2>
+                        <div id="ex1" class="accordion-collapse collapse show">
+                            <div class="accordion-body">
+                                <p><strong>Symptom:</strong> Page crashes with KeyError when accessing task detail</p>
+                                <p><strong>Hint:</strong> Check if context variable name matches template variable</p>
+                                <pre class="bg-light p-2"><code># In views: context = {'task_data': task}
+# In template: {{ task.title }}  ← Wrong variable name!</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Exercise 2 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex2">
+                                🐛 Exercise 2: URL Pattern 404 Error
+                            </button>
+                        </h2>
+                        <div id="ex2" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                <p><strong>Symptom:</strong> Page not found (404) when navigating to valid URL</p>
+                                <p><strong>Hint:</strong> Check URL pattern ordering and regex syntax</p>
+                                <pre class="bg-light p-2"><code># Wrong order:
+path('tasks/<int:pk>/', detail_view),
+path('tasks/create/', create_view),  ← Never reached!</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Exercise 3 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex3">
+                                🐛 Exercise 3: Query Producing Wrong Results
+                            </button>
+                        </h2>
+                        <div id="ex3" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                <p><strong>Symptom:</strong> Analytics shows incorrect count of completed tasks</p>
+                                <p><strong>Hint:</strong> Check filter conditions and field names</p>
+                                <pre class="bg-light p-2"><code># Bug: Using wrong status value
+Task.objects.filter(status='completed')  ← Wrong!
+Task.objects.filter(status='done')  ← Correct!</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Exercise 4 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ex4">
+                                🐛 Exercise 4: Missing Environment Variable
+                            </button>
+                        </h2>
+                        <div id="ex4" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                <p><strong>Symptom:</strong> API crashes with KeyError for environment variable</p>
+                                <p><strong>Hint:</strong> Use os.environ.get() with a default value</p>
+                                <pre class="bg-light p-2"><code># Bug: No default value
+api_key = os.environ['API_KEY']  ← Crashes!
+api_key = os.environ.get('API_KEY', '')  ← Safe!</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Debugging Workflow -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-diagram-3"></i> Systematic Debugging Workflow</h5>
+            </div>
+            <div class="card-body">
+                <ol class="list-group list-group-numbered">
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                            <div class="fw-bold">1. Reproduce</div>
+                            Find the exact steps to trigger the bug
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                            <div class="fw-bold">2. Isolate</div>
+                            Narrow down which component is failing
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                            <div class="fw-bold">3. Inspect</div>
+                            Use print(), logging, or debugger to examine state
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                            <div class="fw-bold">4. Fix</div>
+                            Apply the correction
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div class="ms-2 me-auto">
+                            <div class="fw-bold">5. Retest</div>
+                            Verify the fix and ensure no regressions
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Debugging Tools Sidebar -->
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-tools"></i> Debugging Tools</h5>
+            </div>
+            <div class="card-body">
+                <h6>Python Debugger (pdb)</h6>
+                <pre class="bg-dark text-light p-2 rounded small"><code>import pdb; pdb.set_trace()
+
+# Or use breakpoint() in Python 3.7+
+breakpoint()</code></pre>
+                
+                <h6 class="mt-3">Logging</h6>
+                <pre class="bg-dark text-light p-2 rounded small"><code>import logging
+logger = logging.getLogger(__name__)
+
+logger.debug('Variable value: %s', var)
+logger.info('Processing started')
+logger.warning('Potential issue')
+logger.error('Error occurred')</code></pre>
+                
+                <h6 class="mt-3">Django Debug Toolbar</h6>
+                <pre class="bg-dark text-light p-2 rounded small"><code>pip install django-debug-toolbar
+
+# Add to INSTALLED_APPS:
+'debug_toolbar',
+
+# Add middleware
+# See docs for full setup</code></pre>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-book"></i> Common Errors</h5>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <strong>TemplateDoesNotExist</strong>
+                    <br><small class="text-muted">Check template path and DIRS setting</small>
+                </li>
+                <li class="list-group-item">
+                    <strong>NoReverseMatch</strong>
+                    <br><small class="text-muted">Check URL name and arguments</small>
+                </li>
+                <li class="list-group-item">
+                    <strong>DoesNotExist</strong>
+                    <br><small class="text-muted">Use get_object_or_404()</small>
+                </li>
+                <li class="list-group-item">
+                    <strong>IntegrityError</strong>
+                    <br><small class="text-muted">Check unique constraints and foreign keys</small>
+                </li>
+                <li class="list-group-item">
+                    <strong>ValidationError</strong>
+                    <br><small class="text-muted">Check form/model validators</small>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,150 @@
+{% extends 'week_ten/base.html' %}
+
+{% block title %}{{ task.title }} - Week 10{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-start">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'week_ten:home' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'week_ten:task_list' %}">Tasks</a></li>
+                <li class="breadcrumb-item active">{{ task.title|truncatewords:5 }}</li>
+            </ol>
+        </nav>
+        <h1>
+            {{ task.title }}
+            {% if task.is_overdue %}
+            <span class="badge bg-danger">Overdue</span>
+            {% endif %}
+        </h1>
+    </div>
+    <div class="btn-group">
+        <a href="{% url 'week_ten:task_edit' task.pk %}" class="btn btn-outline-primary">
+            <i class="bi bi-pencil"></i> Edit
+        </a>
+        <a href="{% url 'week_ten:task_delete' task.pk %}" class="btn btn-outline-danger">
+            <i class="bi bi-trash"></i> Delete
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Task Details -->
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex gap-2 mb-3">
+                    <span class="badge badge-{{ task.priority }}">{{ task.get_priority_display }}</span>
+                    <span class="badge badge-{{ task.status }}">{{ task.get_status_display }}</span>
+                </div>
+                
+                {% if task.description %}
+                <h5>Description</h5>
+                <p>{{ task.description|linebreaks }}</p>
+                {% else %}
+                <p class="text-muted"><em>No description provided</em></p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Comments Section -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-chat-dots"></i> Comments ({{ comments.count }})</h5>
+            </div>
+            <div class="card-body">
+                {% if comments %}
+                <div class="list-group list-group-flush mb-3">
+                    {% for comment in comments %}
+                    <div class="list-group-item px-0">
+                        <div class="d-flex justify-content-between">
+                            <strong>{{ comment.author.username|default:"Anonymous" }}</strong>
+                            <small class="text-muted">{{ comment.created_at|date:"M d, Y H:i" }}</small>
+                        </div>
+                        <p class="mb-0">{{ comment.content }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted">No comments yet.</p>
+                {% endif %}
+                
+                <!-- Add Comment Form -->
+                <form method="post" action="{% url 'week_ten:add_comment' task.pk %}">
+                    {% csrf_token %}
+                    {{ comment_form.content }}
+                    <button type="submit" class="btn btn-sm btn-primary mt-2">
+                        <i class="bi bi-send"></i> Add Comment
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Task Meta Sidebar -->
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="bi bi-info-circle"></i> Task Details</h6>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Status:</span>
+                    <span class="badge badge-{{ task.status }}">{{ task.get_status_display }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Priority:</span>
+                    <span class="badge badge-{{ task.priority }}">{{ task.get_priority_display }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Due Date:</span>
+                    <span>{{ task.due_date|date:"M d, Y"|default:"Not set" }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Created:</span>
+                    <span>{{ task.created_at|date:"M d, Y" }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Updated:</span>
+                    <span>{{ task.updated_at|date:"M d, Y H:i" }}</span>
+                </li>
+                {% if task.assigned_to %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Assigned to:</span>
+                    <span>{{ task.assigned_to.username }}</span>
+                </li>
+                {% endif %}
+                {% if task.created_by %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Created by:</span>
+                    <span>{{ task.created_by.username }}</span>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="bi bi-lightning"></i> Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{% url 'week_ten:toggle_status' task.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-{% if task.status == 'done' %}outline-secondary{% else %}success{% endif %} w-100 mb-2">
+                        {% if task.status == 'done' %}
+                        <i class="bi bi-arrow-counterclockwise"></i> Reopen Task
+                        {% else %}
+                        <i class="bi bi-check-circle"></i> Mark as Complete
+                        {% endif %}
+                    </button>
+                </form>
+                <a href="{% url 'week_ten:task_list' %}" class="btn btn-outline-primary w-100">
+                    <i class="bi bi-arrow-left"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

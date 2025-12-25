@@ -1,0 +1,220 @@
+{% extends 'week_ten/base.html' %}
+
+{% block title %}Week 10: Testing & Debugging{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-bug text-primary"></i> Week 10: Testing & Debugging</h1>
+    <p class="lead text-muted">
+        Build confidence in your Django applications through testing and debugging.
+    </p>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="stat-number">{{ total_tasks }}</div>
+            <div class="stat-label">Total Tasks</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="stat-number text-success">{{ completed_tasks }}</div>
+            <div class="stat-label">Completed</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="stat-number text-warning">{{ pending_tasks }}</div>
+            <div class="stat-label">Pending</div>
+        </div>
+    </div>
+</div>
+
+<!-- Learning Topics -->
+<div class="row">
+    <!-- Main Topics -->
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-book"></i> This Week's Learning Topics</h5>
+            </div>
+            <div class="card-body">
+                <div class="accordion" id="topicsAccordion">
+                    <!-- Topic 1 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#topic1">
+                                <i class="bi bi-1-circle-fill text-primary me-2"></i>
+                                Introduction to Testing in Django
+                            </button>
+                        </h2>
+                        <div id="topic1" class="accordion-collapse collapse show" data-bs-parent="#topicsAccordion">
+                            <div class="accordion-body">
+                                <ul class="list-unstyled">
+                                    <li><i class="bi bi-check-circle text-success"></i> Why tests matter for long-term stability</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Django's test framework (unittest)</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Test structure and discovery rules</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Running tests with <code>manage.py test</code></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Topic 2 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#topic2">
+                                <i class="bi bi-2-circle-fill text-primary me-2"></i>
+                                Testing Views & Forms
+                            </button>
+                        </h2>
+                        <div id="topic2" class="accordion-collapse collapse" data-bs-parent="#topicsAccordion">
+                            <div class="accordion-body">
+                                <ul class="list-unstyled">
+                                    <li><i class="bi bi-check-circle text-success"></i> Using Django's TestClient</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Testing form rendering (GET)</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Testing form submissions (POST)</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Validating redirects and messages</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Topic 3 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#topic3">
+                                <i class="bi bi-3-circle-fill text-primary me-2"></i>
+                                Testing API Endpoints with DRF
+                            </button>
+                        </h2>
+                        <div id="topic3" class="accordion-collapse collapse" data-bs-parent="#topicsAccordion">
+                            <div class="accordion-body">
+                                <ul class="list-unstyled">
+                                    <li><i class="bi bi-check-circle text-success"></i> Using APITestCase and APIClient</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Testing CRUD operations</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Validating JSON responses</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Testing authentication errors</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Topic 4 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#topic4">
+                                <i class="bi bi-4-circle-fill text-primary me-2"></i>
+                                Fixtures & Reusable Test Data
+                            </button>
+                        </h2>
+                        <div id="topic4" class="accordion-collapse collapse" data-bs-parent="#topicsAccordion">
+                            <div class="accordion-body">
+                                <ul class="list-unstyled">
+                                    <li><i class="bi bi-check-circle text-success"></i> Understanding fixtures</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Creating JSON fixtures with dumpdata</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Loading fixtures in tests</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Maintaining test data consistency</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Topic 5 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#topic5">
+                                <i class="bi bi-5-circle-fill text-primary me-2"></i>
+                                Debugging Techniques & Workflow
+                            </button>
+                        </h2>
+                        <div id="topic5" class="accordion-collapse collapse" data-bs-parent="#topicsAccordion">
+                            <div class="accordion-body">
+                                <ul class="list-unstyled">
+                                    <li><i class="bi bi-check-circle text-success"></i> Reading Django tracebacks</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Using Python logging</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> VS Code debugger & pdb</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Django Debug Toolbar</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions Sidebar -->
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-lightning"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <nav class="sidebar-nav">
+                    <a href="{% url 'week_ten:task_list' %}" class="nav-link">
+                        <i class="bi bi-list-task"></i> View All Tasks
+                    </a>
+                    <a href="{% url 'week_ten:task_create' %}" class="nav-link">
+                        <i class="bi bi-plus-circle"></i> Create New Task
+                    </a>
+                    <a href="{% url 'week_ten:debugging_demo' %}" class="nav-link">
+                        <i class="bi bi-bug"></i> Debugging Lab
+                    </a>
+                    <hr>
+                    <a href="{% url 'week_ten:api-task-list' %}" class="nav-link" target="_blank">
+                        <i class="bi bi-braces"></i> Task API (JSON)
+                    </a>
+                    <a href="{% url 'week_ten:api_stats' %}" class="nav-link" target="_blank">
+                        <i class="bi bi-graph-up"></i> Stats API
+                    </a>
+                </nav>
+            </div>
+        </div>
+        
+        <!-- Run Tests Card -->
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-terminal"></i> Run Tests</h5>
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">Run these commands in your terminal:</p>
+                <pre class="bg-dark text-light p-2 rounded small"><code># Run all week_ten tests
+python manage.py test week_ten
+
+# Run with verbosity
+python manage.py test week_ten -v 2
+
+# Run specific test file
+python manage.py test week_ten.tests.test_views
+
+# Run specific test class
+python manage.py test week_ten.tests.test_views.TaskViewTests</code></pre>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Task Status Breakdown -->
+{% if status_breakdown %}
+<div class="card mt-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-pie-chart"></i> Task Status Breakdown</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            {% for item in status_breakdown %}
+            <div class="col-md-3">
+                <div class="d-flex align-items-center">
+                    <span class="badge badge-{{ item.status }} me-2">{{ item.status|title }}</span>
+                    <strong>{{ item.count }}</strong> tasks
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

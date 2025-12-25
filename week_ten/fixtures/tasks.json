@@ -1,0 +1,141 @@
+[
+  {
+    "model": "week_ten.task",
+    "pk": 1,
+    "fields": {
+      "title": "Setup Development Environment",
+      "description": "Install Python, Django, and configure VS Code for the project.",
+      "priority": "high",
+      "status": "done",
+      "due_date": null,
+      "assigned_to": null,
+      "created_by": null,
+      "is_archived": false
+    }
+  },
+  {
+    "model": "week_ten.task",
+    "pk": 2,
+    "fields": {
+      "title": "Complete Django Models Tutorial",
+      "description": "Go through the official Django documentation for models and ORM.",
+      "priority": "medium",
+      "status": "in_progress",
+      "due_date": "2025-01-15",
+      "assigned_to": null,
+      "created_by": null,
+      "is_archived": false
+    }
+  },
+  {
+    "model": "week_ten.task",
+    "pk": 3,
+    "fields": {
+      "title": "Write Unit Tests",
+      "description": "Create comprehensive unit tests for all models and views.",
+      "priority": "high",
+      "status": "todo",
+      "due_date": "2025-01-10",
+      "assigned_to": null,
+      "created_by": null,
+      "is_archived": false
+    }
+  },
+  {
+    "model": "week_ten.task",
+    "pk": 4,
+    "fields": {
+      "title": "Review Code with Team",
+      "description": "Schedule and conduct a code review session with the team.",
+      "priority": "medium",
+      "status": "todo",
+      "due_date": "2025-01-20",
+      "assigned_to": null,
+      "created_by": null,
+      "is_archived": false
+    }
+  },
+  {
+    "model": "week_ten.task",
+    "pk": 5,
+    "fields": {
+      "title": "Deploy to Staging",
+      "description": "Deploy the application to the staging server for testing.",
+      "priority": "urgent",
+      "status": "todo",
+      "due_date": "2025-01-05",
+      "assigned_to": null,
+      "created_by": null,
+      "is_archived": false
+    }
+  },
+  {
+    "model": "week_ten.task",
+    "pk": 6,
+    "fields": {
+      "title": "Fix Login Bug",
+      "description": "Users are experiencing issues with the login form on mobile devices.",
+      "priority": "urgent",
+      "status": "in_progress",
+      "due_date": "2025-01-02",
+      "assigned_to": null,
+      "created_by": null,
+      "is_archived": false
+    }
+  },
+  {
+    "model": "week_ten.task",
+    "pk": 7,
+    "fields": {
+      "title": "Update Documentation",
+      "description": "Update the README and API documentation with recent changes.",
+      "priority": "low",
+      "status": "todo",
+      "due_date": null,
+      "assigned_to": null,
+      "created_by": null,
+      "is_archived": false
+    }
+  },
+  {
+    "model": "week_ten.task",
+    "pk": 8,
+    "fields": {
+      "title": "Old Completed Task",
+      "description": "This task was completed a while ago.",
+      "priority": "low",
+      "status": "done",
+      "due_date": "2024-12-01",
+      "assigned_to": null,
+      "created_by": null,
+      "is_archived": false
+    }
+  },
+  {
+    "model": "week_ten.taskcomment",
+    "pk": 1,
+    "fields": {
+      "task": 3,
+      "author": null,
+      "content": "Make sure to cover edge cases in the tests!"
+    }
+  },
+  {
+    "model": "week_ten.taskcomment",
+    "pk": 2,
+    "fields": {
+      "task": 6,
+      "author": null,
+      "content": "This seems to be related to CSRF token handling."
+    }
+  },
+  {
+    "model": "week_ten.taskcomment",
+    "pk": 3,
+    "fields": {
+      "task": 6,
+      "author": null,
+      "content": "I found the issue - missing mobile viewport meta tag."
+    }
+  }
+]

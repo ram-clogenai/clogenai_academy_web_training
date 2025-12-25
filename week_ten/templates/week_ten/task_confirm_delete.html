@@ -1,0 +1,41 @@
+{% extends 'week_ten/base.html' %}
+
+{% block title %}Delete Task - Week 10{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Confirm Archive</h5>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to archive the following task?</p>
+                
+                <div class="alert alert-secondary">
+                    <h5>{{ task.title }}</h5>
+                    <p class="mb-0 text-muted">{{ task.description|truncatewords:30|default:"No description" }}</p>
+                </div>
+                
+                <p class="text-muted small">
+                    <i class="bi bi-info-circle"></i>
+                    The task will be archived and hidden from the active task list.
+                    You can view archived tasks by enabling "Show Archived" filter.
+                </p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-archive"></i> Yes, Archive Task
+                        </button>
+                        <a href="{% url 'week_ten:task_detail' task.pk %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-lg"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -343,6 +343,63 @@ python manage.py runserver
 
 ---
 
+### Week 10: Testing & Debugging ✨ NEW
+
+**Topics Covered:**
+- Introduction to Django's testing framework
+- Test structure, discovery, and organization
+- Testing views and forms with TestClient
+- Testing API endpoints with DRF's APITestCase
+- Fixtures and reusable test data
+- Debugging techniques and workflow
+- Using pdb, logging, and Django Debug Toolbar
+
+**Week 10 Setup:**
+```bash
+# Run migrations for Week 10 models
+python manage.py makemigrations week_ten
+python manage.py migrate
+
+# Load sample fixture data (optional)
+python manage.py loaddata week_ten/fixtures/tasks.json
+
+# Run the test suite
+python manage.py test week_ten -v 2
+
+# Start server
+python manage.py runserver
+```
+
+**Available Routes:**
+- `/week10/` - Testing & Debugging home page
+- `/week10/tasks/` - Task list with filtering
+- `/week10/tasks/create/` - Create new task
+- `/week10/tasks/<id>/` - Task detail view
+- `/week10/tasks/<id>/edit/` - Edit task
+- `/week10/tasks/<id>/delete/` - Delete (archive) task
+- `/week10/debug/` - Debugging exercises lab
+
+**Available API Endpoints:**
+- `/week10/api/tasks/` - Task CRUD API (list, create)
+- `/week10/api/tasks/<id>/` - Task detail (retrieve, update, delete)
+- `/week10/api/tasks/<id>/complete/` - Mark task as complete
+- `/week10/api/tasks/summary/` - Task statistics summary
+- `/week10/api/stats/` - Task counts and metrics
+
+**Key Features:**
+- ✅ Comprehensive test suite (models, views, forms, API)
+- ✅ Test organization with tests/ package
+- ✅ JSON fixtures for reusable test data
+- ✅ View tests with TestClient
+- ✅ API tests with APITestCase
+- ✅ Debugging exercises with intentional bugs
+- ✅ Task Management CRUD demo application
+- ✅ Form validation and error handling tests
+
+📖 **[View Week 10 Session Guide](WEEK_10_SESSION_GUIDE.md)**
+
+---
+
 ## Week 2 Training Content
 
 ### Topics Covered
